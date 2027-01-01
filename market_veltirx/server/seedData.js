@@ -196,9 +196,9 @@ export const SEED_ASSETS = [
       'Tersedia variabel gaya busana, pose, & latar belakang',
     ],
     creator: {
-      name: 'Sutan',
-      handle: '@sutan.visual',
-      initials: 'ST',
+      name: 'Sutan Haidar',
+      handle: '@ssutn_hdr',
+      initials: 'SH',
       verified: true,
     },
     createdAt: '2026-12-08T11:00:00.000Z',
