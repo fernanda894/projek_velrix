@@ -8,7 +8,7 @@ const FALLBACK_TEAM = [
   { slug: 'fernanda-pratama', name: '𝑭𝒆𝒓𝒏𝒂𝒏𝒅𝒂 𝑷𝒓𝒂𝒕𝒂𝒎𝒂', role: 'Lead Web Engineer', initials: 'FP' },
   { slug: 'sutan', name: 'Sutan Haidar', role: 'Business Consultant', initials: 'SH' },
   { slug: 'dikimbuy', name: 'Dikimbuy', role: 'Coffee Mixologist', initials: 'DK' },
-  { slug: 'malvin-mardiansah', name: 'Malvin Mardiansah', role: 'Motion & 3D Specialist', initials: 'MM' },
+  { slug: 'malvin-mardiansah', name: 'Malvin Mardiansah', role: 'Photographer', initials: 'MM' },
 ];
 
 export function TeamLoginForm({ onSuccess }) {
