@@ -18,8 +18,8 @@ export default function CartDrawer() {
     handleCheckout,
   } = useMarket();
 
-  const [buyerName, setBuyerName] = useState('Muhammad Ananda');
-  const [buyerEmail, setBuyerEmail] = useState('ananda@veltrixstudio.id');
+  const [buyerName, setBuyerName] = useState('');
+  const [buyerEmail, setBuyerEmail] = useState('');
   const [paymentMethod, setPaymentMethod] = useState(PAYMENT_METHODS[0]);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');

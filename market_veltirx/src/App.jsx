@@ -6,6 +6,7 @@ import Footer from './components/Footer';
 import CartDrawer from './components/CartDrawer';
 import WishlistDrawer from './components/WishlistDrawer';
 import SellAssetModal from './components/SellAssetModal';
+import TeamLoginModal from './components/TeamLoginModal';
 import QuickViewModal from './components/QuickViewModal';
 import Toast from './components/Toast';
 import ExplorePage from './pages/ExplorePage';
@@ -33,6 +34,7 @@ export default function App() {
         <CartDrawer />
         <WishlistDrawer />
         <SellAssetModal />
+        <TeamLoginModal />
         <QuickViewModal />
         <Toast />
       </MarketProvider>

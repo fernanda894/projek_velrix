@@ -2,6 +2,13 @@ import express from 'express';
 import cors from 'cors';
 import { CATEGORY_DEFINITIONS, CATEGORY_LABEL_MAP } from './seedData.js';
 import { buildDownloadableAssetFile, readStore, writeStore } from './store.js';
+import {
+  authenticateStudioMember,
+  extractBearerToken,
+  getPublicTeamRoster,
+  requireStudioTeam,
+  verifyMemberToken,
+} from './auth.js';
 
 const app = express();
 
@@ -41,11 +48,16 @@ apiRouter.get('/', (_req, res) => {
   res.json({
     ok: true,
     service: 'Veltrix Market REST API',
-    version: '1.0.0',
+    version: '1.1.0',
     studioUrl: process.env.STUDIO_URL || process.env.VITE_STUDIO_URL || 'http://localhost:5173',
     marketWebUrl: process.env.MARKET_WEB_URL || 'http://localhost:5174',
+    auth: 'Studio Team Bearer Token required for creator & inquiry-read routes',
     endpoints: [
       'GET /api/health',
+      'GET /api/auth/team',
+      'POST /api/auth/login',
+      'GET /api/auth/me',
+      'POST /api/auth/logout',
       'GET /api/categories',
       'GET /api/assets',
       'GET /api/assets/:slug',
@@ -54,10 +66,10 @@ apiRouter.get('/', (_req, res) => {
       'POST /api/wishlist/toggle',
       'GET /api/collection',
       'POST /api/orders',
-      'GET /api/creator/dashboard',
-      'POST /api/creator/assets',
-      'DELETE /api/creator/assets/:id',
-      'GET /api/inquiries',
+      'GET /api/creator/dashboard [TEAM ONLY]',
+      'POST /api/creator/assets [TEAM ONLY]',
+      'DELETE /api/creator/assets/:id [TEAM ONLY]',
+      'GET /api/inquiries [TEAM ONLY]',
       'POST /api/inquiries',
     ],
   });
@@ -69,10 +81,50 @@ apiRouter.get('/health', (_req, res) => {
     ok: true,
     service: 'veltrix-market-api',
     totalAssets: db.assets.length,
+    teamAuthEnabled: true,
     timestamp: new Date().toISOString(),
   });
 });
 
+// === AUTHENTICATION (KHUSUS TIM VELTRIX STUDIO) ===
+apiRouter.get('/auth/team', (_req, res) => {
+  res.json({
+    members: getPublicTeamRoster(),
+  });
+});
+
+apiRouter.post('/auth/login', (req, res) => {
+  const { identifier = '', email = '', passcode = '' } = req.body || {};
+  const result = authenticateStudioMember(identifier || email, passcode);
+  if (!result.ok) {
+    return res.status(result.status).json({ message: result.message });
+  }
+  return res.json({
+    token: result.token,
+    member: result.member,
+  });
+});
+
+apiRouter.get('/auth/me', (req, res) => {
+  const token = extractBearerToken(req);
+  const member = verifyMemberToken(token);
+  if (!member) {
+    return res.status(401).json({
+      authenticated: false,
+      message: 'Sesi tidak valid atau sudah berakhir.',
+    });
+  }
+  return res.json({
+    authenticated: true,
+    member,
+  });
+});
+
+apiRouter.post('/auth/logout', (_req, res) => {
+  res.json({ ok: true });
+});
+
+// === PUBLIC MARKETPLACE CATALOG ===
 apiRouter.get('/categories', (_req, res) => {
   const db = readStore();
   const counts = {};
@@ -325,7 +377,8 @@ apiRouter.post('/orders', (req, res) => {
   });
 });
 
-apiRouter.get('/creator/dashboard', (_req, res) => {
+// === PROTECTED CREATOR ROUTES (KHUSUS TIM VELTRIX STUDIO) ===
+apiRouter.get('/creator/dashboard', requireStudioTeam, (req, res) => {
   const db = readStore();
   const totalDownloads = db.assets.reduce((sum, a) => sum + (a.downloads || 0), 0);
   const orderRevenue = db.orders.reduce((sum, o) => sum + (o.total || 0), 0);
@@ -336,9 +389,11 @@ apiRouter.get('/creator/dashboard', (_req, res) => {
 
   res.json({
     creator: {
-      name: 'Muhammad Ananda',
-      handle: '@fernanda894',
-      organization: 'Veltrix Ecosystem',
+      name: req.studioMember.name,
+      role: req.studioMember.role,
+      handle: req.studioMember.handle,
+      initials: req.studioMember.initials,
+      organization: 'Veltrix Studio Team',
     },
     stats: {
       totalAssets: db.assets.length,
@@ -351,7 +406,7 @@ apiRouter.get('/creator/dashboard', (_req, res) => {
   });
 });
 
-apiRouter.post('/creator/assets', (req, res) => {
+apiRouter.post('/creator/assets', requireStudioTeam, (req, res) => {
   const {
     title = '',
     categoryId = 'template-web',
@@ -391,10 +446,10 @@ apiRouter.post('/creator/assets', (req, res) => {
     title: cleanTitle,
     subtitle:
       String(description).trim().slice(0, 110) ||
-      `Aset digital ${CATEGORY_LABEL_MAP[categoryId] || 'Kreatif'} siap pakai dari Pusat Kreator Veltrix.`,
+      `Aset digital ${CATEGORY_LABEL_MAP[categoryId] || 'Kreatif'} resmi dari Tim Veltrix Studio.`,
     description:
       String(description).trim() ||
-      `${cleanTitle} dipublikasikan melalui Pusat Kreator Veltrix Market dengan lisensi komersial dan unduhan instan.`,
+      `${cleanTitle} dipublikasikan oleh ${req.studioMember.name} (Tim Veltrix Studio) dengan lisensi komersial dan unduhan instan.`,
     categoryId,
     category: CATEGORY_LABEL_MAP[categoryId] || 'Template Web',
     fileFormat: String(fileFormat || 'HTML').toUpperCase(),
@@ -417,9 +472,9 @@ apiRouter.post('/creator/assets', (req, res) => {
       'Terintegrasi otomatis dengan Veltrix Market REST API',
     ],
     creator: {
-      name: 'Muhammad Ananda',
-      handle: '@fernanda894',
-      initials: 'MA',
+      name: req.studioMember.name,
+      handle: req.studioMember.handle,
+      initials: req.studioMember.initials,
       verified: true,
     },
     createdAt: new Date().toISOString(),
@@ -431,7 +486,7 @@ apiRouter.post('/creator/assets', (req, res) => {
   return res.status(201).json({ data: newAsset });
 });
 
-apiRouter.delete('/creator/assets/:id', (req, res) => {
+apiRouter.delete('/creator/assets/:id', requireStudioTeam, (req, res) => {
   const db = readStore();
   const targetId = req.params.id;
   const idx = db.assets.findIndex((a) => a.id === targetId || a.slug === targetId);
@@ -447,7 +502,8 @@ apiRouter.delete('/creator/assets/:id', (req, res) => {
   return res.json({ ok: true, id: removed.id });
 });
 
-apiRouter.get('/inquiries', (_req, res) => {
+// Reading client inquiries is strictly Studio Team only; submitting from Studio Contact stays public
+apiRouter.get('/inquiries', requireStudioTeam, (_req, res) => {
   const db = readStore();
   res.json({ data: db.inquiries });
 });

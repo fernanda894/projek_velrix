@@ -105,7 +105,7 @@ const TESTIMONIALS = [
 ];
 
 export default function ExplorePage() {
-  const { catalogVersion, setIsSellModalOpen, setQuickViewAsset } = useMarket();
+  const { catalogVersion, isTeamMember, setIsSellModalOpen, setQuickViewAsset } = useMarket();
   const searchInputRef = useRef(null);
 
   const [searchInput, setSearchInput] = useState('');
@@ -755,38 +755,75 @@ export default function ExplorePage() {
         </div>
       </section>
 
-      {/* 7. CREATOR MONETIZATION CTA BANNER */}
-      <section className="relative overflow-hidden rounded-[26px] bg-gradient-to-r from-brand-50 via-violet-50 to-indigo-100/80 border border-brand-200/70 p-6 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div className="space-y-2 max-w-xl">
-          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700">
-            <Sparkles className="w-3.5 h-3.5" />
-            Pusat Kreator Veltrix Market
-          </span>
-          <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-            Punya template, workflow n8n, atau AI skill?
-          </h2>
-          <p className="text-sm text-slate-600 leading-relaxed">
-            Publikasikan karyamu langsung di Veltrix Market dan jangkau developer, desainer, serta tim produk yang siap menggunakannya.
-          </p>
-        </div>
+      {/* 7. TEAM CREATOR BANNER (ONLY FOR LOGGED-IN STUDIO TEAM) OR CUSTOM STUDIO CTA FOR VISITORS */}
+      {isTeamMember ? (
+        <section className="relative overflow-hidden rounded-[26px] bg-gradient-to-r from-brand-50 via-violet-50 to-indigo-100/80 border border-brand-200/70 p-6 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-xl">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700">
+              <Sparkles className="w-3.5 h-3.5" />
+              Portal Tim Veltrix Studio
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+              Publikasikan aset digital baru ke katalog resmi
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Sebagai anggota Tim Veltrix Studio, kamu bisa langsung menambahkan template web, workflow n8n, atau AI skill dan menyambungkannya ke studi kasus Studio.
+            </p>
+          </div>
 
-        <div className="flex flex-wrap items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={() => setIsSellModalOpen(true)}
-            className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-brand-600 to-violet-600 hover:from-brand-700 hover:to-violet-700 text-white text-sm font-semibold shadow-md shadow-brand-600/20 transition-all"
-          >
-            <Plus className="w-4 h-4 stroke-[2.5]" />
-            <span>Jual Aset Sekarang</span>
-          </button>
-          <Link
-            to="/kreator"
-            className="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-sm font-semibold transition-colors"
-          >
-            <span>Buka Pusat Kreator</span>
-          </Link>
-        </div>
-      </section>
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => setIsSellModalOpen(true)}
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-brand-600 to-violet-600 hover:from-brand-700 hover:to-violet-700 text-white text-sm font-semibold shadow-md shadow-brand-600/20 transition-all"
+            >
+              <Plus className="w-4 h-4 stroke-[2.5]" />
+              <span>Jual Aset Sekarang</span>
+            </button>
+            <Link
+              to="/kreator"
+              className="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-sm font-semibold transition-colors"
+            >
+              <span>Buka Pusat Kreator</span>
+            </Link>
+          </div>
+        </section>
+      ) : (
+        <section className="relative overflow-hidden rounded-[26px] bg-gradient-to-r from-brand-50 via-violet-50 to-indigo-100/80 border border-brand-200/70 p-6 sm:p-9 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="space-y-2 max-w-xl">
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700">
+              <Sparkles className="w-3.5 h-3.5" />
+              Dikurasi Resmi oleh Tim Veltrix Studio
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+              Butuh kustomisasi penuh atau proyek digital eksklusif?
+            </h2>
+            <p className="text-sm text-slate-600 leading-relaxed">
+              Seluruh aset di Veltrix Market dirancang langsung oleh tim inti Veltrix Studio. Konsultasikan proyek website, branding, atau workflow AI khusus untuk bisnismu.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            <a
+              href={`${STUDIO_URL}/contact`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-brand-600 to-violet-600 hover:from-brand-700 hover:to-violet-700 text-white text-sm font-semibold shadow-md shadow-brand-600/20 transition-all"
+            >
+              <span>Konsultasi dengan Veltrix Studio</span>
+              <ArrowUpRight className="w-4 h-4" />
+            </a>
+            <a
+              href={`${STUDIO_URL}/team`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-sm font-semibold transition-colors"
+            >
+              <span>Kenali Tim Studio</span>
+            </a>
+          </div>
+        </section>
+      )}
     </main>
   );
 }

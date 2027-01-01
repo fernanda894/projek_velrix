@@ -1,9 +1,36 @@
 const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api').replace(/\/+$/, '');
+const TOKEN_STORAGE_KEY = 'veltrix_studio_team_token';
+
+export function getAuthToken() {
+  try {
+    return window.localStorage.getItem(TOKEN_STORAGE_KEY) || '';
+  } catch {
+    return '';
+  }
+}
+
+export function setAuthToken(token) {
+  try {
+    if (token) {
+      window.localStorage.setItem(TOKEN_STORAGE_KEY, token);
+    } else {
+      window.localStorage.removeItem(TOKEN_STORAGE_KEY);
+    }
+  } catch {
+    // Abaikan jika localStorage tidak tersedia
+  }
+}
+
+export function clearAuthToken() {
+  setAuthToken('');
+}
 
 async function request(path, options = {}) {
   const url = `${API_BASE_URL}${path.startsWith('/') ? path : `/${path}`}`;
+  const token = getAuthToken();
   const headers = {
     ...(options.body ? { 'Content-Type': 'application/json' } : {}),
+    ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...(options.headers || {}),
   };
 
@@ -21,7 +48,9 @@ async function request(path, options = {}) {
   }
 
   if (!response.ok) {
-    throw new Error(data?.message || `API Error (${response.status})`);
+    const err = new Error(data?.message || `API Error (${response.status})`);
+    err.status = response.status;
+    throw err;
   }
 
   return data;
@@ -30,6 +59,25 @@ async function request(path, options = {}) {
 export const marketApi = {
   getHealth() {
     return request('/health');
+  },
+
+  getTeamRoster() {
+    return request('/auth/team');
+  },
+
+  loginTeam({ identifier, passcode }) {
+    return request('/auth/login', {
+      method: 'POST',
+      body: JSON.stringify({ identifier, passcode }),
+    });
+  },
+
+  getMe() {
+    return request('/auth/me');
+  },
+
+  logoutTeam() {
+    return request('/auth/logout', { method: 'POST' });
   },
 
   getCategories() {

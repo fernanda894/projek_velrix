@@ -20,7 +20,14 @@ const STUDIO_PROJECTS = [
 ];
 
 export default function SellAssetModal() {
-  const { isSellModalOpen, setIsSellModalOpen, notifyCatalogChanged, showToast } = useMarket();
+  const {
+    isSellModalOpen,
+    setIsSellModalOpen,
+    isTeamMember,
+    teamMember,
+    notifyCatalogChanged,
+    showToast,
+  } = useMarket();
   const [title, setTitle] = useState('');
   const [categoryId, setCategoryId] = useState('template-web');
   const [fileFormat, setFileFormat] = useState('HTML');
@@ -31,7 +38,7 @@ export default function SellAssetModal() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
-  if (!isSellModalOpen) return null;
+  if (!isSellModalOpen || !isTeamMember) return null;
 
   const handleCategoryChange = (nextId) => {
     setCategoryId(nextId);
@@ -85,7 +92,7 @@ export default function SellAssetModal() {
                 Jual Aset Digital Baru
               </h2>
               <p className="text-xs text-slate-500">
-                Langsung live di Veltrix Market & tersedia via REST API
+                Dipublikasikan oleh <strong className="text-slate-700">{teamMember?.name}</strong> (Tim Veltrix Studio)
               </p>
             </div>
           </div>

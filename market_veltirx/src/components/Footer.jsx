@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Lock } from 'lucide-react';
 import VeltrixLogo from './VeltrixLogo';
 import { useMarket } from '../context/MarketContext';
 import { STUDIO_URL } from '../utils/format';
@@ -60,8 +60,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link to="/kreator" className="hover:text-brand-600 transition-colors">
-                  Pusat Kreator
+                <Link
+                  to="/kreator"
+                  className="inline-flex items-center gap-1.5 hover:text-brand-600 transition-colors"
+                >
+                  <Lock className="w-3 h-3" />
+                  <span>Portal Tim Studio</span>
                 </Link>
               </li>
             </ul>

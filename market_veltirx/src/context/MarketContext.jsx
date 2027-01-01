@@ -1,5 +1,10 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
-import { marketApi } from '../services/api';
+import {
+  clearAuthToken,
+  getAuthToken,
+  marketApi,
+  setAuthToken,
+} from '../services/api';
 
 const MarketContext = createContext(null);
 
@@ -17,10 +22,15 @@ export function MarketProvider({ children }) {
   const [apiConnected, setApiConnected] = useState(true);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isWishlistOpen, setIsWishlistOpen] = useState(false);
-  const [isSellModalOpen, setIsSellModalOpen] = useState(false);
+  const [isSellModalOpen, setIsSellModalOpenState] = useState(false);
+  const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
+  const [teamMember, setTeamMember] = useState(null);
+  const [authChecked, setAuthChecked] = useState(false);
   const [quickViewAsset, setQuickViewAsset] = useState(null);
   const [catalogVersion, setCatalogVersion] = useState(0);
   const [toast, setToast] = useState(null);
+
+  const isTeamMember = Boolean(teamMember);
 
   const showToast = useCallback((message, tone = 'default') => {
     setToast({ id: Date.now(), message, tone });
@@ -40,6 +50,35 @@ export function MarketProvider({ children }) {
     }
   }, [cart]);
 
+  // Verifikasi sesi Tim Veltrix Studio saat halaman dimuat
+  useEffect(() => {
+    let active = true;
+    const token = getAuthToken();
+    if (!token) {
+      setAuthChecked(true);
+      return undefined;
+    }
+
+    marketApi
+      .getMe()
+      .then((res) => {
+        if (active && res?.authenticated && res.member) {
+          setTeamMember(res.member);
+        }
+      })
+      .catch(() => {
+        clearAuthToken();
+        if (active) setTeamMember(null);
+      })
+      .finally(() => {
+        if (active) setAuthChecked(true);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
   const refreshUserState = useCallback(async () => {
     try {
       const [wishRes, colRes] = await Promise.all([
@@ -57,6 +96,42 @@ export function MarketProvider({ children }) {
   useEffect(() => {
     refreshUserState();
   }, [refreshUserState]);
+
+  const setIsSellModalOpen = useCallback(
+    (nextOpen) => {
+      if (nextOpen && !teamMember) {
+        showToast('Khusus anggota Tim Veltrix Studio. Silakan login terlebih dahulu.', 'error');
+        setIsLoginModalOpen(true);
+        return;
+      }
+      setIsSellModalOpenState(Boolean(nextOpen));
+    },
+    [teamMember, showToast]
+  );
+
+  const loginTeam = useCallback(
+    async ({ identifier, passcode }) => {
+      const res = await marketApi.loginTeam({ identifier, passcode });
+      setAuthToken(res.token);
+      setTeamMember(res.member);
+      setIsLoginModalOpen(false);
+      showToast(`Selamat datang kembali, ${res.member.name} (Tim Veltrix Studio).`, 'success');
+      return res.member;
+    },
+    [showToast]
+  );
+
+  const logoutTeam = useCallback(async () => {
+    try {
+      await marketApi.logoutTeam();
+    } catch {
+      // Tetap lanjut bersihkan sesi lokal
+    }
+    clearAuthToken();
+    setTeamMember(null);
+    setIsSellModalOpenState(false);
+    showToast('Sesi Tim Veltrix Studio telah keluar.', 'default');
+  }, [showToast]);
 
   const addToCart = useCallback(
     (asset) => {
@@ -134,14 +209,14 @@ export function MarketProvider({ children }) {
         return;
       }
       await handleCheckout({
-        buyerName: 'Muhammad Ananda',
-        buyerEmail: 'ananda@veltrixstudio.id',
+        buyerName: teamMember?.name || 'Pengguna Veltrix Market',
+        buyerEmail: teamMember?.email || 'guest@veltrixmarket.id',
         paymentMethod: 'Gratis (Klaim Instan)',
         customItems: [asset],
       });
       window.open(marketApi.getDownloadUrl(asset.slug), '_blank');
     },
-    [collectionIds, handleCheckout]
+    [collectionIds, handleCheckout, teamMember]
   );
 
   const notifyCatalogChanged = useCallback(() => {
@@ -156,12 +231,19 @@ export function MarketProvider({ children }) {
     wishlistIds,
     collectionIds,
     apiConnected,
+    teamMember,
+    isTeamMember,
+    authChecked,
     isCartOpen,
     setIsCartOpen,
     isWishlistOpen,
     setIsWishlistOpen,
     isSellModalOpen,
     setIsSellModalOpen,
+    isLoginModalOpen,
+    setIsLoginModalOpen,
+    loginTeam,
+    logoutTeam,
     quickViewAsset,
     setQuickViewAsset,
     catalogVersion,

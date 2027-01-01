@@ -8,15 +8,16 @@ import {
   Menu,
   X,
   Sparkles,
+  Lock,
+  LogOut,
 } from 'lucide-react';
 import VeltrixLogo from './VeltrixLogo';
 import { useMarket } from '../context/MarketContext';
 import { STUDIO_URL } from '../utils/format';
 
-const NAV_ITEMS = [
+const PUBLIC_NAV_ITEMS = [
   { label: 'Jelajahi', to: '/' },
   { label: 'Koleksi Saya', to: '/koleksi' },
-  { label: 'Pusat Kreator', to: '/kreator' },
 ];
 
 export default function Navbar() {
@@ -25,11 +26,19 @@ export default function Navbar() {
     wishlistIds,
     collectionIds,
     apiConnected,
+    teamMember,
+    isTeamMember,
     setIsCartOpen,
     setIsWishlistOpen,
     setIsSellModalOpen,
+    setIsLoginModalOpen,
+    logoutTeam,
   } = useMarket();
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const navItems = isTeamMember
+    ? [...PUBLIC_NAV_ITEMS, { label: 'Pusat Kreator', to: '/kreator' }]
+    : PUBLIC_NAV_ITEMS;
 
   return (
     <div className="sticky top-0 z-40">
@@ -42,7 +51,7 @@ export default function Navbar() {
               <span>Ekosistem Veltrix</span>
             </span>
             <span className="text-slate-300 truncate hidden sm:inline">
-              Aset digital siap pakai · Lisensi komersial & unduh instan via Veltrix API
+              Aset digital resmi Veltrix Studio · Lisensi komersial & unduh instan
             </span>
           </div>
 
@@ -78,7 +87,7 @@ export default function Navbar() {
             </Link>
 
             <nav aria-label="Navigasi Utama" className="hidden md:flex items-center gap-7 h-16">
-              {NAV_ITEMS.map((item) => (
+              {navItems.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
@@ -120,7 +129,7 @@ export default function Navbar() {
             </nav>
           </div>
 
-          {/* Right: Wishlist, Cart, + Jual Aset, Avatar */}
+          {/* Right: Wishlist, Cart, and Team-Only Controls */}
           <div className="flex items-center gap-2 sm:gap-2.5">
             <button
               type="button"
@@ -150,22 +159,46 @@ export default function Navbar() {
               )}
             </button>
 
-            <button
-              type="button"
-              onClick={() => setIsSellModalOpen(true)}
-              className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-brand-600 to-violet-600 hover:from-brand-700 hover:to-violet-700 text-white text-[13px] font-semibold shadow-sm shadow-brand-600/20 transition-all active:scale-[0.98]"
-            >
-              <Plus className="w-4 h-4 stroke-[2.5]" />
-              <span>Jual Aset</span>
-            </button>
+            {isTeamMember ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setIsSellModalOpen(true)}
+                  className="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gradient-to-r from-brand-600 to-violet-600 hover:from-brand-700 hover:to-violet-700 text-white text-[13px] font-semibold shadow-sm shadow-brand-600/20 transition-all active:scale-[0.98]"
+                >
+                  <Plus className="w-4 h-4 stroke-[2.5]" />
+                  <span>Jual Aset</span>
+                </button>
 
-            <Link
-              to="/kreator"
-              title="Muhammad Ananda — Pusat Kreator"
-              className="w-9 h-9 rounded-full bg-gradient-to-br from-brand-100 to-violet-200 text-brand-800 font-bold text-xs flex items-center justify-center ring-2 ring-white shadow-sm hover:scale-105 transition-transform shrink-0"
-            >
-              MA
-            </Link>
+                <Link
+                  to="/kreator"
+                  title={`${teamMember.name} (${teamMember.role}) — Pusat Kreator`}
+                  className="w-9 h-9 rounded-full bg-gradient-to-br from-brand-100 to-violet-200 text-brand-800 font-bold text-xs flex items-center justify-center ring-2 ring-white shadow-sm hover:scale-105 transition-transform shrink-0"
+                >
+                  {teamMember.initials}
+                </Link>
+
+                <button
+                  type="button"
+                  onClick={logoutTeam}
+                  title="Keluar dari sesi Tim Studio"
+                  aria-label="Keluar dari sesi Tim Studio"
+                  className="hidden sm:inline-flex p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
+                >
+                  <LogOut className="w-4 h-4" />
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setIsLoginModalOpen(true)}
+                title="Login khusus anggota Tim Veltrix Studio"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-brand-300 bg-slate-50/80 hover:bg-brand-50/60 text-slate-700 hover:text-brand-700 text-[12.5px] font-semibold transition-all"
+              >
+                <Lock className="w-3.5 h-3.5" />
+                <span>Tim Studio</span>
+              </button>
+            )}
 
             <button
               type="button"
@@ -181,7 +214,7 @@ export default function Navbar() {
         {/* Mobile Menu */}
         {mobileOpen && (
           <div className="md:hidden border-t border-slate-100 bg-white px-4 py-3 space-y-1 shadow-xl">
-            {NAV_ITEMS.map((item) => (
+            {navItems.map((item) => (
               <NavLink
                 key={item.to}
                 to={item.to}
@@ -205,17 +238,45 @@ export default function Navbar() {
               <span>Veltrix Studio (Agency)</span>
               <ArrowUpRight className="w-4 h-4 text-brand-500" />
             </a>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                setIsSellModalOpen(true);
-              }}
-              className="w-full mt-2 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-semibold"
-            >
-              <Plus className="w-4 h-4" />
-              <span>Jual Aset</span>
-            </button>
+
+            {isTeamMember ? (
+              <div className="pt-2 space-y-2 border-t border-slate-100 mt-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    setIsSellModalOpen(true);
+                  }}
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-semibold"
+                >
+                  <Plus className="w-4 h-4" />
+                  <span>Jual Aset</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    logoutTeam();
+                  }}
+                  className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl border border-slate-200 text-slate-600 text-xs font-semibold"
+                >
+                  <LogOut className="w-3.5 h-3.5" />
+                  <span>Keluar ({teamMember.name})</span>
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  setIsLoginModalOpen(true);
+                }}
+                className="w-full mt-2 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-sm font-semibold"
+              >
+                <Lock className="w-4 h-4" />
+                <span>Login Tim Veltrix Studio</span>
+              </button>
+            )}
           </div>
         )}
       </header>
