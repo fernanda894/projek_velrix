@@ -169,7 +169,7 @@ export const teamData = [
     id: 'member-03',
     index: '03',
     slug: 'sutan',
-    name: 'Sutan',
+    name: 'Sutan Haidar',
     nickname: 'Sutan',
     role: 'Visual & Brand Designer',
     division: 'Brand Identity & Art Direction',
@@ -180,13 +180,14 @@ export const teamData = [
     photo: '/images/team/sutan.jpg',
     photoPosition: '50% 20%',
     email: 'sutan@veltrixhouse.id',
+    whatsappNumber: '62895322690813',
     githubUsername: '',
     intro:
       'Shaping bold visual identities, editorial typography systems, and art-directed campaign assets that make brands unmistakable.',
     quote:
       'Restraint creates presence. When every element earns its place, a brand becomes timeless.',
     bio: [
-      'Sutan oversees brand identity, graphic direction, and visual storytelling at Veltrix House—crafting cohesive worlds across digital platforms, editorial lookbooks, and product launches.',
+      'Sutan Haidar oversees brand identity, graphic direction, and visual storytelling at Veltrix House—crafting cohesive worlds across digital platforms, editorial lookbooks, and product launches.',
       'His design language balances Swiss typographic structure with tactile lighting and strong contrast, ensuring every client stands apart from generic templates.',
     ],
     responsibilities: [
@@ -207,8 +208,16 @@ export const teamData = [
     selectedProjectSlugs: ['noir', 'forma', 'aether'],
     socials: {
       instagram: {
-        url: 'https://www.instagram.com/veltrix.house?knvt=M3Bia3JwbjBxOG93&utm_source=qr',
-        handle: '@veltrix.house',
+        url: 'https://www.instagram.com/ssutn_hdr?fqnt=MWNobnA0dDd3cHRwaA==',
+        handle: '@ssutn_hdr',
+      },
+      tiktok: {
+        url: 'https://www.tiktok.com/@zkky__3?_r=1&_t=ZS-9CiNEHnS8WN',
+        handle: '@zkky__3',
+      },
+      whatsapp: {
+        url: 'https://wa.me/62895322690813',
+        handle: '+62 895-3226-90813',
       },
     },
   },
