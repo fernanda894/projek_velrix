@@ -4,7 +4,7 @@ import Button from '../components/ui/Button';
 import { useGSAPAnimations } from '../hooks/useGSAPAnimations';
 
 /**
- * 01 / THE STUDIO — Asymmetrical Swiss Editorial Introduction.
+ * 01 / THE HOUSE — Asymmetrical Swiss Editorial Introduction.
  * Kolom kiri menyajikan pernyataan besar & rel fakta vertikal tipis;
  * kolom kanan menampilkan manifesto word-by-word scroll reveal dan foto studio penuh.
  */
@@ -70,7 +70,7 @@ export default function About({ showButton = true }) {
       id="about-studio"
       ref={sectionRef}
       aria-labelledby="about-heading"
-      className="section-spacing bg-[#080808]"
+      className="section-spacing bg-[#0B0B0A]"
     >
       <div className="site-container">
         <div className="mb-12 sm:mb-16">
@@ -80,28 +80,28 @@ export default function About({ showButton = true }) {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           {/* Left Column (5 cols): Monumental Heading + Editorial Vertical Facts Table */}
           <div className="lg:col-span-5 flex flex-col justify-between gap-12">
-            <h2 id="about-heading" className="display-section text-[#F5F5F5]">
+            <h2 id="about-heading" className="display-section text-[#F2EFE9]">
               {studioData.about.headingLines.map((line, i) => (
                 <span
                   key={line}
-                  className={`block ${i === 2 ? 'text-[#C4B5FD]' : ''}`}
+                  className={`block ${i === 2 ? 'display-hero-serif text-[1.12em] font-normal' : ''}`}
                 >
                   {line}
                 </span>
               ))}
             </h2>
 
-            {/* Swiss Hairline Specification List (editable in src/data/studioData.js) */}
-            <dl className="border-t border-white/10">
+            {/* Swiss Hairline Specification List */}
+            <dl className="border-t border-[#F2EFE9]/10">
               {studioData.about.facts.map((fact) => (
                 <div
                   key={fact.label}
-                  className="py-3.5 border-b border-white/10 flex items-baseline justify-between gap-4"
+                  className="py-3.5 border-b border-[#F2EFE9]/10 flex items-baseline justify-between gap-4"
                 >
-                  <dt className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#71717A]">
+                  <dt className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#635F57]">
                     {fact.label}
                   </dt>
-                  <dd className="font-display text-base sm:text-lg font-medium text-[#F5F5F5] m-0">
+                  <dd className="font-display text-base sm:text-lg font-medium text-[#F2EFE9] m-0">
                     {fact.value}
                   </dd>
                 </div>
@@ -119,7 +119,7 @@ export default function About({ showButton = true }) {
 
           {/* Right Column (7 cols): Scroll-Lit Manifesto + Pure Architectural Studio Photography */}
           <div className="lg:col-span-7 space-y-10 lg:pl-4">
-            <p className="about-lead-paragraph font-display text-2xl sm:text-3xl md:text-[2.1rem] leading-[1.28] tracking-[-0.024em] text-[#F5F5F5]">
+            <p className="about-lead-paragraph font-display text-2xl sm:text-3xl md:text-[2.1rem] leading-[1.28] tracking-[-0.024em] text-[#F2EFE9]">
               {words.map((word, index) => (
                 <span key={`${word}-${index}`} className="about-word inline-block mr-[0.28em]">
                   {word}
@@ -128,7 +128,7 @@ export default function About({ showButton = true }) {
             </p>
 
             <div>
-              <div className="about-image-frame relative aspect-[16/10.5] w-full overflow-hidden bg-[#101010]">
+              <div className="about-image-frame relative aspect-[16/10.5] w-full overflow-hidden bg-[#121210]">
                 <img
                   src={studioData.assets.workspacePhoto}
                   alt="Veltrix House creative workspace interior in Jakarta"
@@ -138,8 +138,8 @@ export default function About({ showButton = true }) {
                 />
               </div>
 
-              <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#71717A]">
-                <span>FIG. 01 — Studio Environment</span>
+              <div className="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#635F57]">
+                <span>FIG. 01 — House Environment</span>
                 <span>{studioData.location}</span>
               </div>
             </div>

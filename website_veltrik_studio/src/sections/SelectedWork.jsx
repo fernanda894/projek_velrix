@@ -77,22 +77,24 @@ export default function SelectedWork() {
     <section
       ref={sectionRef}
       aria-labelledby="selected-work-heading"
-      className="section-spacing bg-[#101010] border-y border-white/10"
+      className="section-spacing bg-[#121210] border-y border-[#F2EFE9]/10"
     >
       <div className="site-container">
         {/* Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-16 sm:mb-24">
           <div className="lg:col-span-7 space-y-5">
             <span className="section-label">03 / SELECTED WORK</span>
-            <h2 id="selected-work-heading" className="display-section text-[#F5F5F5]">
+            <h2 id="selected-work-heading" className="display-section text-[#F2EFE9]">
               Work that
               <br />
-              speaks for itself.
+              <span className="display-hero-serif text-[1.12em] font-normal">
+                speaks for itself.
+              </span>
             </h2>
           </div>
 
           <div className="lg:col-span-5 flex flex-col lg:items-end gap-5">
-            <p className="text-[#A1A1AA] text-sm sm:text-base lg:text-right max-w-md font-light leading-relaxed">
+            <p className="text-[#9B968D] text-sm sm:text-base lg:text-right max-w-md font-light leading-relaxed">
               Four internal concept studies illustrating our standard for digital products, brand systems, SaaS interfaces, and architectural web craft.
             </p>
             <Button to="/work" variant="ghost" cursorLabel="ALL WORK">
@@ -101,7 +103,7 @@ export default function SelectedWork() {
           </div>
         </div>
 
-        {/* Alternating Full-Width + Asymmetrical 7/5 Split + Full-Width */}
+        {/* Alternating Full-Width + Asymmetrical Split + Full-Width */}
         <div className="space-y-20 sm:space-y-28 lg:space-y-32">
           {firstProject && (
             <div className="work-reveal-block">
@@ -132,8 +134,8 @@ export default function SelectedWork() {
         </div>
 
         {/* Bottom Editorial Strip */}
-        <div className="mt-20 sm:mt-24 pt-10 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
-          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#71717A]">
+        <div className="mt-20 sm:mt-24 pt-10 border-t border-[#F2EFE9]/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+          <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#635F57]">
             Archive Note — All featured entries are clearly labeled concept studies.
           </p>
           <Button to="/work" variant="primary" cursorLabel="EXPLORE">

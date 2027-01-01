@@ -11,7 +11,7 @@ export default function Layout({ children }) {
   useLenis();
 
   return (
-    <div className="relative min-h-screen bg-[#080808] text-[#F5F5F5] flex flex-col">
+    <div className="relative min-h-screen bg-[#0B0B0A] text-[#F2EFE9] flex flex-col">
       {/* Subtle editorial film grain overlay */}
       <div className="grain-overlay" aria-hidden="true" />
 

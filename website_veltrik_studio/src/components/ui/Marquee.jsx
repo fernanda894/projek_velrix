@@ -58,7 +58,7 @@ export default function Marquee() {
     <section
       ref={sectionRef}
       aria-label="Studio Disciplines"
-      className="relative py-9 sm:py-12 border-y border-white/10 bg-[#101010] overflow-hidden select-none"
+      className="relative py-9 sm:py-12 border-y border-[#F2EFE9]/10 bg-[#121210] overflow-hidden select-none"
     >
       <div
         ref={trackRef}
@@ -72,12 +72,12 @@ export default function Marquee() {
                   className={`font-display text-3xl sm:text-5xl md:text-[3.75rem] font-semibold tracking-[-0.035em] uppercase px-7 sm:px-11 leading-none transition-colors duration-300 ${
                     item.style === 'outlined'
                       ? 'text-stroke-editorial'
-                      : 'text-[#F5F5F5]'
+                      : 'text-[#F2EFE9]'
                   }`}
                 >
                   {item.text}
                 </span>
-                <span className="text-[#8B5CF6] flex items-center justify-center opacity-85">
+                <span className="text-[#E0522D] flex items-center justify-center opacity-85">
                   <GeometricDivider className="w-4 h-4 sm:w-5 sm:h-5" />
                 </span>
               </div>

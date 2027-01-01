@@ -52,15 +52,15 @@ export default function TeamDetailPage() {
   const toolsList = member.tools || member.techStack || [];
 
   return (
-    <div ref={pageRef} className="pt-28 sm:pt-36 bg-[#080808]">
+    <div ref={pageRef} className="pt-28 sm:pt-36 bg-[#0B0B0A]">
       <div className="site-container">
         {/* Top Back Navigation Rail */}
-        <div className="pb-7 border-b border-white/10 flex items-center justify-between gap-4">
+        <div className="pb-7 border-b border-[#F2EFE9]/10 flex items-center justify-between gap-4">
           <Link
             to="/team"
             onMouseEnter={() => setCursorState('BACK', true)}
             onMouseLeave={() => setCursorState('', false)}
-            className="editorial-link inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA] hover:text-[#F5F5F5] transition-colors"
+            className="editorial-link inline-flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-[#9B968D] hover:text-[#F2EFE9] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Team</span>
@@ -68,9 +68,9 @@ export default function TeamDetailPage() {
 
           <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.22em]">
             {member.status === 'Upcoming' && (
-              <span className="text-[#C4B5FD]">Upcoming Slot</span>
+              <span className="text-[#D6C7B2]">Upcoming Slot</span>
             )}
-            <span className="text-[#71717A] tabular-nums">
+            <span className="text-[#635F57] tabular-nums">
               {member.index} / {String(teamData.length).padStart(2, '0')}
             </span>
           </div>
@@ -80,62 +80,62 @@ export default function TeamDetailPage() {
         <div className="py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Sticky Pure Portrait, Metadata & All Social Media Channels */}
           <aside className="lg:col-span-5 lg:sticky lg:top-28 space-y-8">
-            <div className="member-portrait-frame relative aspect-[4/5] w-full overflow-hidden bg-[#101010]">
+            <div className="member-portrait-frame relative aspect-[4/5] w-full overflow-hidden bg-[#121210]">
               <img
                 src={member.photo}
                 alt={`${member.name} — ${member.role}`}
                 style={{ objectPosition: member.photoPosition || '50% 25%' }}
                 className="w-full h-full object-cover"
               />
-              <span className="absolute top-4 left-4 font-mono text-[10px] tracking-[0.24em] text-[#F5F5F5]/80 mix-blend-difference">
+              <span className="absolute top-4 left-4 font-mono text-[10px] tracking-[0.24em] text-[#F2EFE9]/80 mix-blend-difference">
                 {member.index}
               </span>
             </div>
 
             {/* Complete Profile Specification Rail */}
-            <dl className="border-t border-white/10">
-              <div className="py-3.5 border-b border-white/10 flex items-baseline justify-between gap-4">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#71717A]">
+            <dl className="border-t border-[#F2EFE9]/10">
+              <div className="py-3.5 border-b border-[#F2EFE9]/10 flex items-baseline justify-between gap-4">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#635F57]">
                   Title
                 </dt>
-                <dd className="font-mono text-xs text-[#C4B5FD] text-right m-0">
+                <dd className="font-mono text-xs text-[#D6C7B2] text-right m-0">
                   {member.role}
                 </dd>
               </div>
               {member.division && (
-                <div className="py-3.5 border-b border-white/10 flex items-baseline justify-between gap-4">
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#71717A]">
+                <div className="py-3.5 border-b border-[#F2EFE9]/10 flex items-baseline justify-between gap-4">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#635F57]">
                     Division
                   </dt>
-                  <dd className="font-mono text-xs text-[#F5F5F5] text-right m-0">
+                  <dd className="font-mono text-xs text-[#F2EFE9] text-right m-0">
                     {member.division}
                   </dd>
                 </div>
               )}
-              <div className="py-3.5 border-b border-white/10 flex items-baseline justify-between gap-4">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#71717A]">
+              <div className="py-3.5 border-b border-[#F2EFE9]/10 flex items-baseline justify-between gap-4">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#635F57]">
                   Base
                 </dt>
-                <dd className="font-mono text-xs text-[#F5F5F5] text-right m-0">
+                <dd className="font-mono text-xs text-[#F2EFE9] text-right m-0">
                   {member.location}
                 </dd>
               </div>
               {member.joinedYear && (
-                <div className="py-3.5 border-b border-white/10 flex items-baseline justify-between gap-4">
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#71717A]">
+                <div className="py-3.5 border-b border-[#F2EFE9]/10 flex items-baseline justify-between gap-4">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#635F57]">
                     With Veltrix
                   </dt>
-                  <dd className="font-mono text-xs text-[#F5F5F5] text-right m-0 tabular-nums">
+                  <dd className="font-mono text-xs text-[#F2EFE9] text-right m-0 tabular-nums">
                     Since {member.joinedYear}
                   </dd>
                 </div>
               )}
               {member.languages?.length > 0 && (
-                <div className="py-3.5 border-b border-white/10 flex items-baseline justify-between gap-4">
-                  <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#71717A]">
+                <div className="py-3.5 border-b border-[#F2EFE9]/10 flex items-baseline justify-between gap-4">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#635F57]">
                     Languages
                   </dt>
-                  <dd className="font-mono text-xs text-[#F5F5F5] text-right m-0">
+                  <dd className="font-mono text-xs text-[#F2EFE9] text-right m-0">
                     {member.languages.join(' · ')}
                   </dd>
                 </div>
@@ -145,10 +145,10 @@ export default function TeamDetailPage() {
             {/* Full Interactive Social Media Rows */}
             {activeSocials.length > 0 && (
               <div className="space-y-3">
-                <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#71717A]">
+                <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#635F57]">
                   Social Media & Channels
                 </p>
-                <div className="border-t border-white/10">
+                <div className="border-t border-[#F2EFE9]/10">
                   {activeSocials.map(({ key, label, url, handle, Icon }) => (
                     <a
                       key={key}
@@ -158,19 +158,19 @@ export default function TeamDetailPage() {
                       aria-label={`${member.name} on ${label}`}
                       onMouseEnter={() => setCursorState('OPEN', true)}
                       onMouseLeave={() => setCursorState('', false)}
-                      className="group py-3.5 border-b border-white/10 hover:border-[#8B5CF6] transition-colors flex items-center justify-between gap-4"
+                      className="group py-3.5 border-b border-[#F2EFE9]/10 hover:border-[#E0522D] transition-colors flex items-center justify-between gap-4"
                     >
                       <div className="flex items-center gap-3 min-w-0">
-                        <Icon className="w-4 h-4 text-[#A1A1AA] group-hover:text-[#C4B5FD] transition-colors shrink-0" />
-                        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#F5F5F5]">
+                        <Icon className="w-4 h-4 text-[#9B968D] group-hover:text-[#D6C7B2] transition-colors shrink-0" />
+                        <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#F2EFE9]">
                           {label}
                         </span>
                       </div>
                       <div className="flex items-center gap-2 min-w-0">
-                        <span className="font-mono text-[11px] text-[#71717A] group-hover:text-[#D4D4D8] truncate">
+                        <span className="font-mono text-[11px] text-[#635F57] group-hover:text-[#D8D3C8] truncate">
                           {handle}
                         </span>
-                        <ArrowUpRight className="w-3.5 h-3.5 text-[#71717A] group-hover:text-[#C4B5FD] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                        <ArrowUpRight className="w-3.5 h-3.5 text-[#635F57] group-hover:text-[#D6C7B2] shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </div>
                     </a>
                   ))}
@@ -181,15 +181,15 @@ export default function TeamDetailPage() {
 
           {/* Right Editorial Monograph Biography, Role Highlights & Personal Details */}
           <div className="lg:col-span-7 space-y-14">
-            <header className="member-detail-stagger space-y-5 pb-10 border-b border-white/10">
+            <header className="member-detail-stagger space-y-5 pb-10 border-b border-[#F2EFE9]/10">
               <span className="section-label">{member.role}</span>
-              <h1 className="display-hero text-[#F5F5F5]">{member.name}</h1>
-              <p className="font-display text-xl sm:text-2xl lg:text-[1.75rem] text-[#C4B5FD] leading-[1.35] tracking-[-0.02em] font-normal">
+              <h1 className="display-hero text-[#F2EFE9]">{member.name}</h1>
+              <p className="font-serif italic text-2xl sm:text-3xl lg:text-[2.1rem] text-[#D6C7B2] leading-[1.3] font-normal">
                 {member.intro}
               </p>
 
               {member.quote && (
-                <blockquote className="pl-5 border-l-2 border-[#8B5CF6] text-sm sm:text-base italic text-[#A1A1AA] font-light mt-4">
+                <blockquote className="pl-5 border-l-2 border-[#E0522D] text-sm sm:text-base italic text-[#9B968D] font-light mt-4">
                   &ldquo;{member.quote}&rdquo;
                 </blockquote>
               )}
@@ -197,32 +197,32 @@ export default function TeamDetailPage() {
 
             {/* 01 / About & Story */}
             <section className="member-detail-stagger space-y-5">
-              <h2 className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#71717A]">
+              <h2 className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#635F57]">
                 01 / About
               </h2>
-              <div className="space-y-5 text-[#D4D4D8] text-base sm:text-lg leading-[1.75] font-light">
+              <div className="space-y-5 text-[#D8D3C8] text-base sm:text-lg leading-[1.75] font-light">
                 {member.bio.map((paragraph, index) => (
                   <p key={index}>{paragraph}</p>
                 ))}
               </div>
             </section>
 
-            {/* 02 / What They Lead (Responsibilities) */}
+            {/* 02 / What They Lead */}
             {member.responsibilities?.length > 0 && (
-              <section className="member-detail-stagger pt-8 border-t border-white/10 space-y-5">
-                <h2 className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#71717A]">
+              <section className="member-detail-stagger pt-8 border-t border-[#F2EFE9]/10 space-y-5">
+                <h2 className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#635F57]">
                   02 / Focus & Role at Veltrix
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {member.responsibilities.map((item, idx) => (
                     <div
                       key={item}
-                      className="py-3.5 border-b border-white/10 flex items-baseline gap-3.5"
+                      className="py-3.5 border-b border-[#F2EFE9]/10 flex items-baseline gap-3.5"
                     >
-                      <span className="font-mono text-[10px] text-[#8B5CF6]">
+                      <span className="font-mono text-[10px] text-[#E0522D]">
                         {String(idx + 1).padStart(2, '0')}
                       </span>
-                      <span className="text-sm sm:text-base text-[#F5F5F5] font-light">
+                      <span className="text-sm sm:text-base text-[#F2EFE9] font-light">
                         {item}
                       </span>
                     </div>
@@ -232,18 +232,18 @@ export default function TeamDetailPage() {
             )}
 
             {/* 03 / Core Strengths & 04 / Tools & Creative Craft */}
-            <section className="member-detail-stagger grid grid-cols-1 sm:grid-cols-2 gap-10 pt-8 border-t border-white/10">
+            <section className="member-detail-stagger grid grid-cols-1 sm:grid-cols-2 gap-10 pt-8 border-t border-[#F2EFE9]/10">
               <div>
-                <h2 className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#71717A] mb-5">
+                <h2 className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#635F57] mb-5">
                   03 / Core Expertise
                 </h2>
                 <ul className="space-y-3">
                   {member.skills.map((skill) => (
                     <li
                       key={skill}
-                      className="text-sm sm:text-base text-[#F5F5F5] flex items-center gap-3 font-light"
+                      className="text-sm sm:text-base text-[#F2EFE9] flex items-center gap-3 font-light"
                     >
-                      <span className="w-2.5 h-[1px] bg-[#8B5CF6]" aria-hidden="true" />
+                      <span className="w-2.5 h-[1px] bg-[#E0522D]" aria-hidden="true" />
                       <span>{skill}</span>
                     </li>
                   ))}
@@ -251,23 +251,23 @@ export default function TeamDetailPage() {
               </div>
 
               <div>
-                <h2 className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#71717A] mb-5">
+                <h2 className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#635F57] mb-5">
                   04 / Tools & Craft
                 </h2>
-                <p className="font-mono text-xs sm:text-[13px] text-[#C4B5FD] leading-[2.2]">
+                <p className="font-mono text-xs sm:text-[13px] text-[#D6C7B2] leading-[2.2]">
                   {toolsList.join('   /   ')}
                 </p>
 
                 {member.interests?.length > 0 && (
-                  <div className="mt-8 pt-6 border-t border-white/10">
-                    <h3 className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#71717A] mb-3.5">
+                  <div className="mt-8 pt-6 border-t border-[#F2EFE9]/10">
+                    <h3 className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#635F57] mb-3.5">
                       Interests & Aesthetics
                     </h3>
                     <div className="flex flex-wrap gap-2">
                       {member.interests.map((interest) => (
                         <span
                           key={interest}
-                          className="px-2.5 py-1 border border-white/10 font-mono text-[11px] text-[#D4D4D8]"
+                          className="px-2.5 py-1 border border-[#F2EFE9]/10 font-mono text-[11px] text-[#D8D3C8]"
                         >
                           {interest}
                         </span>
@@ -278,24 +278,24 @@ export default function TeamDetailPage() {
               </div>
             </section>
 
-            {/* Optional GitHub Stats (hanya dirender jika githubUsername diisi) */}
+            {/* Optional GitHub Stats */}
             {member.githubUsername && (
               <section className="member-detail-stagger">
                 <GitHubStats username={member.githubUsername} />
               </section>
             )}
 
-            {/* 05 / Member Work Showcase (foto pekerjaan khusus per anggota jika diisi, fallback ke Selected Concept Projects) */}
+            {/* 05 / Member Work Showcase */}
             {(member.workShowcase?.length > 0 || memberProjects.length > 0) && (
-              <section className="member-detail-stagger pt-8 border-t border-white/10 space-y-6">
+              <section className="member-detail-stagger pt-8 border-t border-[#F2EFE9]/10 space-y-6">
                 <div className="flex items-baseline justify-between gap-4">
-                  <h2 className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#71717A]">
+                  <h2 className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#635F57]">
                     {member.workShowcase?.length > 0
                       ? '05 / Featured Work & Craft'
                       : '05 / Selected Concept Projects'}
                   </h2>
                   {member.workShowcase?.length > 0 && (
-                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C4B5FD]">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#D6C7B2]">
                       {member.role}
                     </span>
                   )}
@@ -309,40 +309,40 @@ export default function TeamDetailPage() {
                         to={`/team/${member.slug}/work/${work.workSlug}`}
                         onMouseEnter={() => setCursorState('OPEN WORK', true)}
                         onMouseLeave={() => setCursorState('', false)}
-                        className="group block text-left w-full focus-visible:outline-[#8B5CF6]"
+                        className="group block text-left w-full focus-visible:outline-[#E0522D]"
                         aria-label={`View full page details of ${work.title}`}
                       >
-                        <div className="relative aspect-[16/10] overflow-hidden bg-[#101010] border border-white/10 group-hover:border-[#8B5CF6]/60 transition-colors">
+                        <div className="relative aspect-[16/10] overflow-hidden bg-[#121210] border border-[#F2EFE9]/10 group-hover:border-[#D6C7B2]/60 transition-colors">
                           <img
                             src={work.image}
                             alt={`${work.title} — ${work.category}`}
                             loading="lazy"
                             className="w-full h-full object-cover group-hover:scale-[1.05] transition-transform duration-700 ease-expo"
                           />
-                          <div className="absolute bottom-3 right-3 px-2.5 py-1 bg-[#080808]/85 backdrop-blur-sm border border-white/15 font-mono text-[9px] uppercase tracking-[0.18em] text-[#F5F5F5] group-hover:border-[#8B5CF6] group-hover:text-[#C4B5FD] transition-colors">
+                          <div className="absolute bottom-3 right-3 px-2.5 py-1 bg-[#0B0B0A]/85 backdrop-blur-sm border border-[#F2EFE9]/15 font-mono text-[9px] uppercase tracking-[0.18em] text-[#F2EFE9] group-hover:border-[#E0522D] group-hover:text-[#D6C7B2] transition-colors">
                             View Details ↗
                           </div>
                         </div>
-                        <div className="pt-3.5 pb-3 border-b border-white/10 group-hover:border-[#8B5CF6] transition-colors flex items-start justify-between gap-3">
+                        <div className="pt-3.5 pb-3 border-b border-[#F2EFE9]/10 group-hover:border-[#E0522D] transition-colors flex items-start justify-between gap-3">
                           <div className="min-w-0">
-                            <p className="font-display text-xl font-medium text-[#F5F5F5] group-hover:translate-x-1 transition-transform duration-400">
+                            <p className="font-display text-xl font-medium text-[#F2EFE9] group-hover:translate-x-1 transition-transform duration-400">
                               {work.title}
                             </p>
-                            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#C4B5FD] mt-1">
+                            <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#D6C7B2] mt-1">
                               {work.category}
                             </p>
                             {work.summary && (
-                              <p className="text-xs text-[#A1A1AA] mt-2 leading-relaxed font-light">
+                              <p className="text-xs text-[#9B968D] mt-2 leading-relaxed font-light">
                                 {work.summary}
                               </p>
                             )}
                             {work.timeline && (
-                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#71717A] mt-2.5">
+                              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#635F57] mt-2.5">
                                 Est. {work.timeline} · Click for full details
                               </p>
                             )}
                           </div>
-                          <ArrowUpRight className="w-4 h-4 text-[#71717A] group-hover:text-[#C4B5FD] shrink-0 mt-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                          <ArrowUpRight className="w-4 h-4 text-[#635F57] group-hover:text-[#D6C7B2] shrink-0 mt-1 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                         </div>
                       </Link>
                     ))}
@@ -357,7 +357,7 @@ export default function TeamDetailPage() {
                         onMouseLeave={() => setCursorState('', false)}
                         className="group block"
                       >
-                        <div className="aspect-[16/10] overflow-hidden bg-[#101010] border border-white/10">
+                        <div className="aspect-[16/10] overflow-hidden bg-[#121210] border border-[#F2EFE9]/10">
                           <img
                             src={project.thumbnail}
                             alt={project.name}
@@ -365,16 +365,16 @@ export default function TeamDetailPage() {
                             className="w-full h-full object-cover group-hover:scale-[1.06] transition-transform duration-700 ease-expo"
                           />
                         </div>
-                        <div className="pt-3.5 pb-2 border-b border-white/10 group-hover:border-[#8B5CF6] transition-colors flex items-baseline justify-between gap-2">
+                        <div className="pt-3.5 pb-2 border-b border-[#F2EFE9]/10 group-hover:border-[#E0522D] transition-colors flex items-baseline justify-between gap-2">
                           <div>
-                            <p className="font-display text-xl font-medium text-[#F5F5F5] group-hover:translate-x-1 transition-transform duration-400">
+                            <p className="font-display text-xl font-medium text-[#F2EFE9] group-hover:translate-x-1 transition-transform duration-400">
                               {project.name}
                             </p>
-                            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#71717A] mt-0.5">
+                            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#635F57] mt-0.5">
                               {project.category}
                             </p>
                           </div>
-                          <ArrowUpRight className="w-4 h-4 text-[#71717A] group-hover:text-[#C4B5FD] shrink-0" />
+                          <ArrowUpRight className="w-4 h-4 text-[#635F57] group-hover:text-[#D6C7B2] shrink-0" />
                         </div>
                       </Link>
                     ))}
@@ -384,16 +384,16 @@ export default function TeamDetailPage() {
             )}
 
             {/* Contact Action */}
-            <div className="member-detail-stagger pt-8 border-t border-white/10 flex flex-wrap items-center gap-6">
+            <div className="member-detail-stagger pt-8 border-t border-[#F2EFE9]/10 flex flex-wrap items-center gap-6">
               <Button to="/contact" variant="primary" cursorLabel="CONTACT">
                 Work With {member.nickname || member.name.split(' ')[0]}
               </Button>
               {member.email && (
                 <a
                   href={`mailto:${member.email}`}
-                  className="editorial-link inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[#A1A1AA] hover:text-[#F5F5F5]"
+                  className="editorial-link inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.16em] text-[#9B968D] hover:text-[#F2EFE9]"
                 >
-                  <Mail className="w-3.5 h-3.5 text-[#8B5CF6]" />
+                  <Mail className="w-3.5 h-3.5 text-[#E0522D]" />
                   <span>{member.email}</span>
                 </a>
               )}
@@ -404,27 +404,27 @@ export default function TeamDetailPage() {
         {/* Full-Width Editorial Previous / Next Member Navigation Strip */}
         <nav
           aria-label="Team member navigation"
-          className="border-t border-white/10 grid grid-cols-1 sm:grid-cols-2"
+          className="border-t border-[#F2EFE9]/10 grid grid-cols-1 sm:grid-cols-2"
         >
           <Link
             to={`/team/${prevMember.slug}`}
             onMouseEnter={() => setCursorState('PREVIOUS', true)}
             onMouseLeave={() => setCursorState('', false)}
-            className="group py-10 sm:pr-8 border-b sm:border-b-0 sm:border-r border-white/10 flex items-end justify-between gap-4"
+            className="group py-10 sm:pr-8 border-b sm:border-b-0 sm:border-r border-[#F2EFE9]/10 flex items-end justify-between gap-4"
           >
             <div>
-              <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-[#71717A] mb-3">
+              <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-[#635F57] mb-3">
                 <ArrowLeft className="w-3 h-3 transition-transform duration-300 group-hover:-translate-x-1" />
                 Previous Member
               </span>
-              <p className="font-display text-2xl sm:text-3xl text-[#F5F5F5] group-hover:text-[#C4B5FD] transition-colors">
+              <p className="font-display text-2xl sm:text-3xl text-[#F2EFE9] group-hover:text-[#D6C7B2] transition-colors">
                 {prevMember.name}
               </p>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#71717A] mt-1">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#635F57] mt-1">
                 {prevMember.role}
               </p>
             </div>
-            <span className="font-mono text-xs text-[#71717A]">{prevMember.index}</span>
+            <span className="font-mono text-xs text-[#635F57]">{prevMember.index}</span>
           </Link>
 
           <Link
@@ -434,18 +434,18 @@ export default function TeamDetailPage() {
             className="group py-10 sm:pl-8 flex items-end justify-between gap-4 sm:text-right sm:flex-row-reverse"
           >
             <div>
-              <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-[#71717A] mb-3">
+              <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-[#635F57] mb-3">
                 Next Member
                 <ArrowRight className="w-3 h-3 transition-transform duration-300 group-hover:translate-x-1" />
               </span>
-              <p className="font-display text-2xl sm:text-3xl text-[#F5F5F5] group-hover:text-[#C4B5FD] transition-colors">
+              <p className="font-display text-2xl sm:text-3xl text-[#F2EFE9] group-hover:text-[#D6C7B2] transition-colors">
                 {nextMember.name}
               </p>
-              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#71717A] mt-1">
+              <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#635F57] mt-1">
                 {nextMember.role}
               </p>
             </div>
-            <span className="font-mono text-xs text-[#71717A]">{nextMember.index}</span>
+            <span className="font-mono text-xs text-[#635F57]">{nextMember.index}</span>
           </Link>
         </nav>
       </div>

@@ -56,7 +56,7 @@ export default function Team({ isStandalonePage = false }) {
     <section
       ref={sectionRef}
       aria-labelledby={isStandalonePage ? undefined : 'team-heading'}
-      className={isStandalonePage ? 'pb-24 sm:pb-32 pt-4 bg-[#080808]' : 'section-spacing bg-[#080808]'}
+      className={isStandalonePage ? 'pb-24 sm:pb-32 pt-4 bg-[#0B0B0A]' : 'section-spacing bg-[#0B0B0A]'}
     >
       <div className="site-container">
         {!isStandalonePage && (
@@ -66,15 +66,17 @@ export default function Team({ isStandalonePage = false }) {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end mb-12 sm:mb-16">
               <div className="lg:col-span-7 space-y-5">
                 <span className="section-label">02 / THE PEOPLE</span>
-                <h2 id="team-heading" className="display-section text-[#F5F5F5]">
+                <h2 id="team-heading" className="display-section text-[#F2EFE9]">
                   Meet the minds
                   <br />
-                  <span className="text-[#C4B5FD]">behind Veltrix.</span>
+                  <span className="display-hero-serif text-[1.12em] font-normal">
+                    behind Veltrix.
+                  </span>
                 </h2>
               </div>
 
               <div className="lg:col-span-5 flex flex-col lg:items-end justify-between gap-6">
-                <p className="text-[#A1A1AA] text-base sm:text-lg lg:text-right max-w-md font-light leading-relaxed">
+                <p className="text-[#9B968D] text-base sm:text-lg lg:text-right max-w-md font-light leading-relaxed">
                   Different perspectives. One shared vision. A multidisciplinary collective uniting creative direction, visual design, content, strategy, and digital craft.
                 </p>
                 <Button to="/team" variant="ghost" cursorLabel="TEAM">
@@ -86,7 +88,7 @@ export default function Team({ isStandalonePage = false }) {
         )}
 
         {/* Interactive Collective Roster Strip */}
-        <div className="hidden md:flex flex-wrap items-center justify-between gap-y-3 gap-x-6 py-4 mb-12 border-y border-white/10">
+        <div className="hidden md:flex flex-wrap items-center justify-between gap-y-3 gap-x-6 py-4 mb-12 border-y border-[#F2EFE9]/10">
           {teamData.map((member) => {
             const isActive = activeMemberId === member.id;
             return (
@@ -97,13 +99,13 @@ export default function Team({ isStandalonePage = false }) {
                 onMouseLeave={() => setActiveMemberId(null)}
                 className={`group inline-flex items-baseline gap-2 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors duration-300 ${
                   isActive
-                    ? 'text-[#F5F5F5]'
+                    ? 'text-[#F2EFE9]'
                     : activeMemberId
-                      ? 'text-[#71717A]/60 hover:text-[#F5F5F5]'
-                      : 'text-[#71717A] hover:text-[#F5F5F5]'
+                      ? 'text-[#635F57]/60 hover:text-[#F2EFE9]'
+                      : 'text-[#635F57] hover:text-[#F2EFE9]'
                 }`}
               >
-                <span className={isActive ? 'text-[#8B5CF6]' : 'text-[#71717A]'}>
+                <span className={isActive ? 'text-[#E0522D]' : 'text-[#635F57]'}>
                   {member.index}
                 </span>
                 <span>{member.name}</span>
@@ -112,10 +114,7 @@ export default function Team({ isStandalonePage = false }) {
           })}
         </div>
 
-        {/* Clean Symmetrical Flex-Grid:
-            - Mobile: 1 kolom penuh
-            - Tablet (sm/md): 2 kolom sejajar, kartu sisa terpusat rapi
-            - Desktop (lg+): 3 kolom sejajar sempurna, baris ke-2 (2 kartu) terpusat dengan lebar identik */}
+        {/* Clean Symmetrical Flex-Grid */}
         <div className="collective-gallery flex flex-wrap justify-center gap-x-8 xl:gap-x-10 gap-y-14">
           {teamData.map((member, index) => (
             <div

@@ -76,11 +76,11 @@ export default function GitHubStats({ username }) {
       const x = col * (cellSize + gap);
       const y = row * (cellSize + gap);
 
-      let fill = 'rgba(255, 255, 255, 0.06)';
-      if (count >= 5) fill = '#8B5CF6';
-      else if (count >= 3) fill = 'rgba(139, 92, 246, 0.72)';
-      else if (count >= 2) fill = 'rgba(196, 181, 253, 0.48)';
-      else if (count >= 1) fill = 'rgba(196, 181, 253, 0.24)';
+      let fill = 'rgba(242, 239, 233, 0.06)';
+      if (count >= 5) fill = '#E0522D';
+      else if (count >= 3) fill = 'rgba(224, 82, 45, 0.72)';
+      else if (count >= 2) fill = 'rgba(214, 199, 178, 0.55)';
+      else if (count >= 1) fill = 'rgba(214, 199, 178, 0.28)';
 
       ctx.fillStyle = fill;
       ctx.fillRect(x, y, cellSize, cellSize);
@@ -90,15 +90,15 @@ export default function GitHubStats({ username }) {
   if (!username) return null;
 
   return (
-    <div className="border-t border-b border-white/10 py-8 space-y-6">
+    <div className="border-t border-b border-[#F2EFE9]/10 py-8 space-y-6">
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-2.5">
-          <SiGithub className="w-4 h-4 text-[#F5F5F5]" />
-          <h3 className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#71717A]">
+          <SiGithub className="w-4 h-4 text-[#F2EFE9]" />
+          <h3 className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#635F57]">
             GitHub Public Overview
           </h3>
         </div>
-        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#C4B5FD]">
+        <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#D6C7B2]">
           @{username}
         </span>
       </div>
@@ -107,15 +107,15 @@ export default function GitHubStats({ username }) {
       {state.loading && (
         <div className="space-y-5 animate-pulse" aria-busy="true">
           <div className="flex items-center gap-4">
-            <div className="w-11 h-11 bg-white/10" />
+            <div className="w-11 h-11 bg-[#F2EFE9]/10" />
             <div className="space-y-2 flex-1">
-              <div className="h-4 w-32 bg-white/10" />
-              <div className="h-3 w-44 bg-white/5" />
+              <div className="h-4 w-32 bg-[#F2EFE9]/10" />
+              <div className="h-3 w-44 bg-[#F2EFE9]/5" />
             </div>
           </div>
           <div className="grid grid-cols-3 gap-6">
             {[0, 1, 2].map((i) => (
-              <div key={i} className="h-12 bg-white/5" />
+              <div key={i} className="h-12 bg-[#F2EFE9]/5" />
             ))}
           </div>
         </div>
@@ -124,14 +124,14 @@ export default function GitHubStats({ username }) {
       {/* Error / Rate Limit State */}
       {!state.loading && state.error && (
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="flex items-start gap-3 text-sm text-[#A1A1AA]">
-            <AlertCircle className="w-4 h-4 text-[#C4B5FD] shrink-0 mt-0.5" />
+          <div className="flex items-start gap-3 text-sm text-[#9B968D]">
+            <AlertCircle className="w-4 h-4 text-[#D6C7B2] shrink-0 mt-0.5" />
             <p>{state.error}</p>
           </div>
           <button
             type="button"
             onClick={() => setRetryCount((c) => c + 1)}
-            className="inline-flex items-center gap-2 pb-1 border-b border-white/25 hover:border-[#8B5CF6] font-mono text-[10px] uppercase tracking-[0.2em] text-[#F5F5F5] shrink-0"
+            className="inline-flex items-center gap-2 pb-1 border-b border-[#F2EFE9]/25 hover:border-[#E0522D] font-mono text-[10px] uppercase tracking-[0.2em] text-[#F2EFE9] shrink-0"
           >
             <RefreshCw className="w-3 h-3" />
             Retry
@@ -148,13 +148,13 @@ export default function GitHubStats({ username }) {
                 src={state.data.profile.avatarUrl}
                 alt={`${state.data.profile.name} GitHub avatar`}
                 loading="lazy"
-                className="w-11 h-11 object-cover bg-[#161616] grayscale hover:grayscale-0 transition-all"
+                className="w-11 h-11 object-cover bg-[#1A1917] grayscale hover:grayscale-0 transition-all"
               />
               <div>
-                <p className="font-display text-base font-medium text-[#F5F5F5]">
+                <p className="font-display text-base font-medium text-[#F2EFE9]">
                   {state.data.profile.name}
                 </p>
-                <p className="font-mono text-[11px] text-[#71717A]">
+                <p className="font-mono text-[11px] text-[#635F57]">
                   github.com/{state.data.profile.login}
                 </p>
               </div>
@@ -164,7 +164,7 @@ export default function GitHubStats({ username }) {
               href={state.data.profile.htmlUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="editorial-link inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#D4D4D8] hover:text-[#F5F5F5]"
+              className="editorial-link inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-[#D8D3C8] hover:text-[#F2EFE9]"
             >
               <span>View on GitHub</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -172,28 +172,28 @@ export default function GitHubStats({ username }) {
           </div>
 
           {/* Hairline Metrics Strip */}
-          <dl className="grid grid-cols-3 gap-6 py-5 border-y border-white/10">
+          <dl className="grid grid-cols-3 gap-6 py-5 border-y border-[#F2EFE9]/10">
             <div>
-              <dd className="font-display text-2xl sm:text-3xl font-medium text-[#F5F5F5] tabular-nums m-0">
+              <dd className="font-display text-2xl sm:text-3xl font-medium text-[#F2EFE9] tabular-nums m-0">
                 {state.data.profile.publicRepos}
               </dd>
-              <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#71717A] mt-1">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#635F57] mt-1">
                 Public Repos
               </dt>
             </div>
             <div>
-              <dd className="font-display text-2xl sm:text-3xl font-medium text-[#F5F5F5] tabular-nums m-0">
+              <dd className="font-display text-2xl sm:text-3xl font-medium text-[#F2EFE9] tabular-nums m-0">
                 {state.data.profile.followers}
               </dd>
-              <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#71717A] mt-1">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#635F57] mt-1">
                 Followers
               </dt>
             </div>
             <div>
-              <dd className="font-display text-2xl sm:text-3xl font-medium text-[#F5F5F5] tabular-nums m-0">
+              <dd className="font-display text-2xl sm:text-3xl font-medium text-[#F2EFE9] tabular-nums m-0">
                 {state.data.profile.following}
               </dd>
-              <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#71717A] mt-1">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#635F57] mt-1">
                 Following
               </dt>
             </div>
@@ -202,10 +202,10 @@ export default function GitHubStats({ username }) {
           {/* Canvas 2D Recent Public Events Activity Heatmap */}
           <div>
             <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA]">
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#9B968D]">
                 Recent Public Events — Last 12 Weeks
               </span>
-              <span className="font-mono text-[10px] text-[#71717A]">
+              <span className="font-mono text-[10px] text-[#635F57]">
                 {state.data.activity.totalPublicEvents} public events returned
               </span>
             </div>
@@ -218,7 +218,7 @@ export default function GitHubStats({ username }) {
               />
             </div>
 
-            <p className="mt-3 font-mono text-[10px] leading-relaxed text-[#71717A]">
+            <p className="mt-3 font-mono text-[10px] leading-relaxed text-[#635F57]">
               Source: GitHub unauthenticated REST API (`/events/public`, capped at recent public events only — not a full private/annual contribution graph).
               {state.data.fromCache ? ' Cached locally.' : ''}
             </p>

@@ -79,7 +79,7 @@ export default function CustomCursor() {
       {/* Small center dot */}
       <div
         ref={dotRef}
-        className={`fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F5F5F5] transition-opacity duration-200 ${
+        className={`fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#F2EFE9] transition-opacity duration-200 ${
           hasLabel ? 'w-1.5 h-1.5 opacity-0' : 'w-2 h-2 opacity-100'
         }`}
       />
@@ -89,10 +89,10 @@ export default function CustomCursor() {
         ref={ringRef}
         className={`fixed top-0 left-0 -translate-x-1/2 -translate-y-1/2 flex items-center justify-center transition-all duration-300 ease-expo ${
           hasLabel
-            ? 'px-3.5 py-1.5 rounded-full bg-[#F5F5F5] text-[#080808] border border-[#F5F5F5] shadow-[0_8px_30px_rgba(139,92,246,0.28)]'
+            ? 'px-3.5 py-1.5 rounded-full bg-[#F2EFE9] text-[#0B0B0A] border border-[#F2EFE9] shadow-[0_8px_28px_rgba(0,0,0,0.45)]'
             : cursorInfo.active
-              ? 'w-12 h-12 rounded-full border border-[#8B5CF6] bg-[#8B5CF6]/10'
-              : 'w-9 h-9 rounded-full border border-white/30 bg-transparent'
+              ? 'w-12 h-12 rounded-full border border-[#E0522D] bg-[#E0522D]/10'
+              : 'w-9 h-9 rounded-full border border-[#F2EFE9]/30 bg-transparent'
         }`}
       >
         {hasLabel && (

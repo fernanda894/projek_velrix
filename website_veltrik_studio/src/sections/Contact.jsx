@@ -115,7 +115,7 @@ export default function Contact({ compact = false }) {
       budget: form.budget,
       message: form.description.trim(),
     }).catch(() => {
-      // Tetap lanjutkan alur WhatsApp / Email meski Market API lokal sedang tidak menyala
+      // Tetap lanjutkan alur WhatsApp / Email meski Market API sedang tidak menyala
     });
   };
 
@@ -152,22 +152,28 @@ export default function Contact({ compact = false }) {
       id="contact-section"
       ref={sectionRef}
       aria-labelledby="contact-heading"
-      className={`${compact ? 'py-16 sm:py-24' : 'section-spacing'} bg-[#080808]`}
+      className={`${compact ? 'py-16 sm:py-24' : 'section-spacing'} bg-[#0B0B0A]`}
     >
       <div className="site-container">
         {/* Monumental Contact Opening */}
-        <div className="pb-14 sm:pb-20 border-b border-white/10">
+        <div className="pb-14 sm:pb-20 border-b border-[#F2EFE9]/10">
           <span className="section-label mb-7">{studioData.contact.sectionLabel}</span>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-end mt-5">
             <div className="lg:col-span-8">
-              <h2 id="contact-heading" className="display-hero uppercase text-[#F5F5F5]">
-                {studioData.contact.headingLines.map((line) => (
+              <h2 id="contact-heading" className="display-hero uppercase text-[#F2EFE9]">
+                {studioData.contact.headingLines.map((line, i) => (
                   <span key={line} className="reveal-mask">
-                    <span className="contact-headline-line block">{line}</span>
+                    <span
+                      className={`contact-headline-line block ${
+                        i === 1 ? 'display-hero-serif normal-case text-[1.12em] font-normal' : ''
+                      }`}
+                    >
+                      {i === 1 ? 'something' : line}
+                    </span>
                   </span>
                 ))}
               </h2>
-              <p className="font-display text-2xl sm:text-3xl md:text-4xl text-[#C4B5FD] mt-5 tracking-[-0.025em]">
+              <p className="font-serif italic text-2xl sm:text-3xl md:text-4xl text-[#D6C7B2] mt-5 tracking-[-0.01em]">
                 {studioData.contact.subHeading}
               </p>
             </div>
@@ -177,13 +183,13 @@ export default function Contact({ compact = false }) {
                 href={`mailto:${studioData.contact.email}`}
                 onMouseEnter={() => setCursorState("LET'S TALK", true)}
                 onMouseLeave={() => setCursorState('', false)}
-                className="group inline-flex items-center justify-center gap-3 px-9 py-5 bg-[#F5F5F5] text-[#080808] hover:bg-[#8B5CF6] hover:text-[#F5F5F5] font-mono text-xs sm:text-sm uppercase tracking-[0.18em] font-semibold transition-all duration-400 ease-expo w-full sm:w-auto"
+                className="group inline-flex items-center justify-center gap-3 px-9 py-5 bg-[#F2EFE9] text-[#0B0B0A] hover:bg-[#E0522D] hover:text-[#F2EFE9] font-mono text-xs sm:text-sm uppercase tracking-[0.18em] font-semibold transition-all duration-400 ease-expo w-full sm:w-auto"
               >
                 <span>Let&apos;s Talk</span>
                 <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
               </a>
-              <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#71717A] lg:text-right">
-                Jakarta Time <span className="text-[#F5F5F5] ml-2 tabular-nums">{jakartaTime} WIB</span>
+              <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#635F57] lg:text-right">
+                Jakarta Time <span className="text-[#F2EFE9] ml-2 tabular-nums">{jakartaTime} WIB</span>
               </p>
             </div>
           </div>
@@ -195,26 +201,26 @@ export default function Contact({ compact = false }) {
           <div className="lg:col-span-5 space-y-12">
             {/* Email + Inline Copy */}
             <div className="space-y-3">
-              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#71717A]">
+              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#635F57]">
                 Direct Email
               </p>
               <div className="flex flex-wrap items-center gap-4">
                 <a
                   href={`mailto:${studioData.contact.email}`}
-                  className="editorial-link font-display text-2xl sm:text-[1.75rem] text-[#F5F5F5] hover:text-[#C4B5FD] break-all"
+                  className="editorial-link font-display text-2xl sm:text-[1.75rem] text-[#F2EFE9] hover:text-[#D6C7B2] break-all"
                 >
                   {studioData.contact.email}
                 </a>
                 <button
                   type="button"
                   onClick={handleCopyEmail}
-                  aria-label="Copy studio email address"
-                  className="inline-flex items-center gap-1.5 pb-0.5 border-b border-white/25 hover:border-[#8B5CF6] font-mono text-[10px] uppercase tracking-[0.2em] text-[#A1A1AA] hover:text-[#F5F5F5] transition-colors"
+                  aria-label="Copy house email address"
+                  className="inline-flex items-center gap-1.5 pb-0.5 border-b border-[#F2EFE9]/25 hover:border-[#E0522D] font-mono text-[10px] uppercase tracking-[0.2em] text-[#9B968D] hover:text-[#F2EFE9] transition-colors"
                 >
                   {copied ? (
                     <>
-                      <Check className="w-3 h-3 text-[#C4B5FD]" />
-                      <span className="text-[#C4B5FD]">Copied</span>
+                      <Check className="w-3 h-3 text-[#D6C7B2]" />
+                      <span className="text-[#D6C7B2]">Copied</span>
                     </>
                   ) : (
                     <>
@@ -228,25 +234,25 @@ export default function Contact({ compact = false }) {
 
             {/* WhatsApp */}
             <div className="space-y-2">
-              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#71717A]">
-                WhatsApp Studio Line
+              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#635F57]">
+                WhatsApp House Line
               </p>
               <a
                 href={`https://wa.me/${studioData.contact.whatsappNumber}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="editorial-link font-display text-2xl text-[#F5F5F5] hover:text-[#C4B5FD]"
+                className="editorial-link font-display text-2xl text-[#F2EFE9] hover:text-[#D6C7B2]"
               >
                 {studioData.contact.whatsappDisplay}
               </a>
             </div>
 
-            {/* Sleek Hairline Social Rows (No Generic Box Buttons) */}
+            {/* Sleek Hairline Social Rows */}
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#71717A] mb-3">
+              <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-[#635F57] mb-3">
                 Social Channels
               </p>
-              <div className="border-t border-white/10">
+              <div className="border-t border-[#F2EFE9]/10">
                 {validSocials.map((social) => (
                   <a
                     key={social.name}
@@ -255,39 +261,39 @@ export default function Contact({ compact = false }) {
                     rel="noopener noreferrer"
                     onMouseEnter={() => setCursorState('OPEN', true)}
                     onMouseLeave={() => setCursorState('', false)}
-                    className="group py-4 border-b border-white/10 flex items-center justify-between gap-4 hover:border-white/30 transition-colors"
+                    className="group py-4 border-b border-[#F2EFE9]/10 flex items-center justify-between gap-4 hover:border-[#F2EFE9]/30 transition-colors"
                   >
                     <div className="flex items-baseline gap-4">
-                      <span className="font-display text-lg text-[#F5F5F5] group-hover:translate-x-1.5 transition-transform duration-400 ease-expo">
+                      <span className="font-display text-lg text-[#F2EFE9] group-hover:translate-x-1.5 transition-transform duration-400 ease-expo">
                         {social.name}
                       </span>
-                      <span className="font-mono text-[11px] text-[#71717A] hidden sm:inline">
+                      <span className="font-mono text-[11px] text-[#635F57] hidden sm:inline">
                         {social.handle}
                       </span>
                     </div>
-                    <ArrowUpRight className="w-4 h-4 text-[#71717A] group-hover:text-[#C4B5FD] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <ArrowUpRight className="w-4 h-4 text-[#635F57] group-hover:text-[#D6C7B2] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </a>
                 ))}
               </div>
             </div>
 
-            <p className="text-xs font-mono text-[#71717A] leading-relaxed">
+            <p className="text-xs font-mono text-[#635F57] leading-relaxed">
               {studioData.contact.responseNote}
             </p>
           </div>
 
           {/* Right: Borderless Architectural Hairline Brief Builder */}
           <div className="lg:col-span-7 lg:pl-6">
-            <div className="pb-8 mb-8 border-b border-white/10 flex items-baseline justify-between gap-4">
+            <div className="pb-8 mb-8 border-b border-[#F2EFE9]/10 flex items-baseline justify-between gap-4">
               <div>
-                <h3 className="font-display text-2xl sm:text-3xl font-medium text-[#F5F5F5] tracking-[-0.025em]">
+                <h3 className="font-display text-2xl sm:text-3xl font-medium text-[#F2EFE9] tracking-[-0.025em]">
                   Project Brief
                 </h3>
-                <p className="text-sm text-[#A1A1AA] mt-1.5 font-light">
+                <p className="text-sm text-[#9B968D] mt-1.5 font-light">
                   Complete the brief below to launch a prefilled WhatsApp inquiry or email draft directly.
                 </p>
               </div>
-              <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.22em] text-[#71717A]">
+              <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-[0.22em] text-[#635F57]">
                 01 — 05
               </span>
             </div>
@@ -297,7 +303,7 @@ export default function Contact({ compact = false }) {
                 <div>
                   <label
                     htmlFor="contact-full-name"
-                    className="block font-mono text-[10px] uppercase tracking-[0.22em] text-[#71717A] mb-1"
+                    className="block font-mono text-[10px] uppercase tracking-[0.22em] text-[#635F57] mb-1"
                   >
                     01 / Full Name *
                   </label>
@@ -318,7 +324,7 @@ export default function Contact({ compact = false }) {
                 <div>
                   <label
                     htmlFor="contact-email"
-                    className="block font-mono text-[10px] uppercase tracking-[0.22em] text-[#71717A] mb-1"
+                    className="block font-mono text-[10px] uppercase tracking-[0.22em] text-[#635F57] mb-1"
                   >
                     02 / Email Address *
                   </label>
@@ -341,7 +347,7 @@ export default function Contact({ compact = false }) {
                 <div>
                   <label
                     htmlFor="contact-project-type"
-                    className="block font-mono text-[10px] uppercase tracking-[0.22em] text-[#71717A] mb-1"
+                    className="block font-mono text-[10px] uppercase tracking-[0.22em] text-[#635F57] mb-1"
                   >
                     03 / Discipline
                   </label>
@@ -349,10 +355,10 @@ export default function Contact({ compact = false }) {
                     id="contact-project-type"
                     value={form.projectType}
                     onChange={(e) => handleChange('projectType', e.target.value)}
-                    className="editorial-input bg-[#080808] cursor-pointer"
+                    className="editorial-input bg-[#0B0B0A] cursor-pointer"
                   >
                     {studioData.contact.projectTypes.map((type) => (
-                      <option key={type} value={type} className="bg-[#080808] text-[#F5F5F5]">
+                      <option key={type} value={type} className="bg-[#0B0B0A] text-[#F2EFE9]">
                         {type}
                       </option>
                     ))}
@@ -362,7 +368,7 @@ export default function Contact({ compact = false }) {
                 <div>
                   <label
                     htmlFor="contact-budget"
-                    className="block font-mono text-[10px] uppercase tracking-[0.22em] text-[#71717A] mb-1"
+                    className="block font-mono text-[10px] uppercase tracking-[0.22em] text-[#635F57] mb-1"
                   >
                     04 / Estimated Budget
                   </label>
@@ -370,10 +376,10 @@ export default function Contact({ compact = false }) {
                     id="contact-budget"
                     value={form.budget}
                     onChange={(e) => handleChange('budget', e.target.value)}
-                    className="editorial-input bg-[#080808] cursor-pointer"
+                    className="editorial-input bg-[#0B0B0A] cursor-pointer"
                   >
                     {studioData.contact.budgetRanges.map((range) => (
-                      <option key={range} value={range} className="bg-[#080808] text-[#F5F5F5]">
+                      <option key={range} value={range} className="bg-[#0B0B0A] text-[#F2EFE9]">
                         {range}
                       </option>
                     ))}
@@ -384,7 +390,7 @@ export default function Contact({ compact = false }) {
               <div>
                 <label
                   htmlFor="contact-description"
-                  className="block font-mono text-[10px] uppercase tracking-[0.22em] text-[#71717A] mb-1"
+                  className="block font-mono text-[10px] uppercase tracking-[0.22em] text-[#635F57] mb-1"
                 >
                   05 / Project Overview *
                 </label>
@@ -407,7 +413,7 @@ export default function Contact({ compact = false }) {
               <div className="flex flex-col sm:flex-row gap-3.5 pt-4">
                 <button
                   type="submit"
-                  className="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 bg-[#F5F5F5] hover:bg-[#8B5CF6] text-[#080808] hover:text-[#F5F5F5] font-mono text-xs uppercase tracking-[0.18em] font-semibold transition-all duration-400 ease-expo"
+                  className="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 bg-[#F2EFE9] hover:bg-[#E0522D] text-[#0B0B0A] hover:text-[#F2EFE9] font-mono text-xs uppercase tracking-[0.18em] font-semibold transition-all duration-400 ease-expo"
                 >
                   <MessageSquare className="w-4 h-4" />
                   <span>Send via WhatsApp</span>
@@ -416,7 +422,7 @@ export default function Contact({ compact = false }) {
                 <button
                   type="button"
                   onClick={handleLaunchEmail}
-                  className="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 border border-white/20 hover:border-[#F5F5F5] hover:bg-[#F5F5F5] hover:text-[#080808] text-[#F5F5F5] font-mono text-xs uppercase tracking-[0.18em] font-medium transition-all duration-400 ease-expo"
+                  className="flex-1 inline-flex items-center justify-center gap-2.5 px-6 py-4 border border-[#F2EFE9]/20 hover:border-[#F2EFE9] hover:bg-[#F2EFE9] hover:text-[#0B0B0A] text-[#F2EFE9] font-mono text-xs uppercase tracking-[0.18em] font-medium transition-all duration-400 ease-expo"
                 >
                   <Mail className="w-4 h-4" />
                   <span>Draft in Email App</span>
@@ -426,7 +432,7 @@ export default function Contact({ compact = false }) {
               {launchInfo && (
                 <p
                   role="status"
-                  className="pt-3 border-t border-[#8B5CF6]/40 font-mono text-xs text-[#C4B5FD] leading-relaxed"
+                  className="pt-3 border-t border-[#E0522D]/40 font-mono text-xs text-[#D6C7B2] leading-relaxed"
                 >
                   {launchInfo}
                 </p>

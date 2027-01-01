@@ -64,7 +64,7 @@ export default function PageTransition({ children }) {
         ref={curtainRef}
         aria-hidden="true"
         style={{ transform: 'scaleY(0)' }}
-        className="fixed inset-0 z-[95] bg-[#080808] border-b border-[#8B5CF6]/40 pointer-events-none"
+        className="fixed inset-0 z-[95] bg-[#0B0B0A] border-b border-[#D6C7B2]/40 pointer-events-none"
       />
       <div ref={contentRef}>{children}</div>
     </>

@@ -82,7 +82,7 @@ export const studioData = {
     { key: 'photoshop', name: 'Photoshop', category: 'Visual Retouch', hoverColor: '#31A8FF' },
     { key: 'illustrator', name: 'Illustrator', category: 'Brand Vector', hoverColor: '#FF9A00' },
     { key: 'git', name: 'Git', category: 'Version Control', hoverColor: '#F05032' },
-    { key: 'github', name: 'GitHub', category: 'Collaboration', hoverColor: '#F5F5F5' },
+    { key: 'github', name: 'GitHub', category: 'Collaboration', hoverColor: '#F2EFE9' },
   ],
   contact: {
     sectionLabel: '05 / GET IN TOUCH',

@@ -3,20 +3,20 @@ import gsap from 'gsap';
 import { studioData } from '../../data/studioData';
 import { prefersReducedMotion } from '../../utils/animations';
 
-const SESSION_KEY = 'veltrix_preloader_seen_v2';
+const SESSION_KEY = 'veltrix_preloader_seen_v3';
 const BRAND_LETTERS = ['V', 'E', 'L', 'T', 'R', 'I', 'X'];
 
 function getPhaseLabel(percent) {
   if (percent < 28) return 'INITIALIZING CORE';
   if (percent < 62) return 'CALIBRATING VISUAL SYSTEMS';
-  if (percent < 92) return 'SYNCHRONIZING ECOSYSTEM';
+  if (percent < 92) return 'LOADING 3D ARCHITECTURE';
   return 'EXPERIENCE READY';
 }
 
 /**
- * Full-Resolution Cinematic Preloader — VELTRIX HOUSE.
- * 100% vektor tajam di segala resolusi (mobile hingga 4K/5K Retina), tanpa gambar kotak,
- * dengan animasi monogram stroke, liquid-chrome typography sweep, grid arsitektural,
+ * Full-Resolution Architectural Preloader — VELTRIX HOUSE.
+ * 100% vektor tajam di segala resolusi (mobile hingga 4K/5K Retina),
+ * palet Warm Carbon + Champagne Titanium + Swiss Vermilion tanpa neon AI slop,
  * dan transisi split-shutter sinematik.
  */
 export default function Preloader({ onComplete }) {
@@ -81,7 +81,6 @@ export default function Preloader({ onComplete }) {
         },
       });
 
-      // 1. Frame & ambient halo entrance
       tl.fromTo(
         [topBarRef.current, bottomBarRef.current],
         { opacity: 0, y: 12 },
@@ -89,11 +88,10 @@ export default function Preloader({ onComplete }) {
       )
         .fromTo(
           haloRef.current,
-          { scale: 0.72, opacity: 0 },
+          { scale: 0.78, opacity: 0 },
           { scale: 1, opacity: 1, duration: 0.9, ease: 'power3.out' },
           0.05
         )
-        // 2. Vector V emblem stroke draw + metallic fill
         .to(
           strokeEl,
           {
@@ -109,7 +107,6 @@ export default function Preloader({ onComplete }) {
           { opacity: 1, scale: 1, duration: 0.5, ease: 'power2.out' },
           0.48
         )
-        // 3. Staggered full-res chrome VELTRIX wordmark reveal
         .fromTo(
           lettersRef.current.filter(Boolean),
           { yPercent: 120, rotateX: -28, opacity: 0 },
@@ -123,7 +120,6 @@ export default function Preloader({ onComplete }) {
           },
           0.34
         )
-        // 4. Flanking architectural hairlines + HOUSE submark + tagline
         .fromTo(
           houseLinesRef.current.filter(Boolean),
           { scaleX: 0 },
@@ -142,12 +138,11 @@ export default function Preloader({ onComplete }) {
           { opacity: 1, y: 0, duration: 0.45, ease: 'power2.out' },
           0.82
         )
-        // 5. Precision counter 000 -> 100 + glowing rail
         .to(
           counter,
           {
             value: 100,
-            duration: 1.55,
+            duration: 1.5,
             ease: 'power3.inOut',
             onUpdate: () => setPercent(Math.round(counter.value)),
           },
@@ -157,7 +152,7 @@ export default function Preloader({ onComplete }) {
           progressBarRef.current,
           {
             scaleX: 1,
-            duration: 1.55,
+            duration: 1.5,
             ease: 'power3.inOut',
           },
           0.2
@@ -165,10 +160,9 @@ export default function Preloader({ onComplete }) {
         .fromTo(
           progressFlareRef.current,
           { left: '0%', opacity: 0.9 },
-          { left: '100%', opacity: 1, duration: 1.55, ease: 'power3.inOut' },
+          { left: '100%', opacity: 1, duration: 1.5, ease: 'power3.inOut' },
           0.2
         )
-        // 6. Clean hold beat at 100, then dramatic center-seam split shutter reveal
         .to(
           stageRef.current,
           {
@@ -220,27 +214,27 @@ export default function Preloader({ onComplete }) {
       aria-label="Loading Veltrix House"
       role="status"
     >
-      {/* Split Cinematic Obsidian Shutters (Top & Bottom) */}
+      {/* Split Architectural Warm-Carbon Shutters */}
       <div
         ref={topShutterRef}
         aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-1/2 bg-[#060608] border-b border-white/[0.04] will-change-transform"
+        className="absolute inset-x-0 top-0 h-1/2 bg-[#0B0B0A] border-b border-[#F2EFE9]/[0.05] will-change-transform"
       />
       <div
         ref={bottomShutterRef}
         aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 h-1/2 bg-[#060608] border-t border-white/[0.04] will-change-transform"
+        className="absolute inset-x-0 bottom-0 h-1/2 bg-[#0B0B0A] border-t border-[#F2EFE9]/[0.05] will-change-transform"
       />
 
-      {/* Luminous Center Seam Flash on Split Exit */}
+      {/* Precision Champagne-Titanium Center Seam on Split Exit */}
       <div
         ref={seamRef}
         aria-hidden="true"
         style={{ transform: 'scaleX(0)' }}
-        className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[1px] bg-gradient-to-r from-transparent via-[#C4B5FD] to-transparent shadow-[0_0_24px_rgba(139,92,246,0.9)] z-30 pointer-events-none"
+        className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[1px] bg-gradient-to-r from-transparent via-[#D6C7B2] to-transparent z-30 pointer-events-none"
       />
 
-      {/* Full-Viewport Crisp Architectural Grid + Ambient Violet/Chrome Glow */}
+      {/* Full-Viewport Crisp Architectural Grid */}
       <div
         ref={stageRef}
         className="relative z-10 w-full h-full flex flex-col justify-between p-6 sm:p-10 md:p-14"
@@ -250,14 +244,12 @@ export default function Preloader({ onComplete }) {
           className="preloader-grid absolute inset-0 pointer-events-none"
         />
 
-        {/* Atmospheric Radial Aura */}
+        {/* Restrained Architectural Calibration Ring */}
         <div
           ref={haloRef}
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(78vw,680px)] aspect-square"
+          className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(78vw,640px)] aspect-square"
         >
-          <div className="w-full h-full rounded-full bg-[radial-gradient(circle,rgba(139,92,246,0.16)_0%,rgba(196,181,253,0.05)_36%,transparent_70%)] blur-2xl" />
-          {/* Precision Ultra-Thin Orbital Ring */}
           <svg
             viewBox="0 0 400 400"
             className="preloader-orbit-slow absolute inset-0 w-full h-full opacity-35"
@@ -266,7 +258,7 @@ export default function Preloader({ onComplete }) {
             <circle
               cx="200"
               cy="200"
-              r="168"
+              r="172"
               stroke="url(#preRingGrad)"
               strokeWidth="0.75"
               strokeDasharray="6 10"
@@ -274,42 +266,41 @@ export default function Preloader({ onComplete }) {
             <circle
               cx="200"
               cy="200"
-              r="128"
-              stroke="rgba(255,255,255,0.07)"
+              r="132"
+              stroke="rgba(242,239,233,0.08)"
               strokeWidth="0.5"
             />
             <defs>
               <linearGradient id="preRingGrad" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#8B5CF6" stopOpacity="0.85" />
-                <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.25" />
-                <stop offset="100%" stopColor="#C4B5FD" stopOpacity="0.05" />
+                <stop offset="0%" stopColor="#D6C7B2" stopOpacity="0.85" />
+                <stop offset="50%" stopColor="#F2EFE9" stopOpacity="0.25" />
+                <stop offset="100%" stopColor="#E0522D" stopOpacity="0.45" />
               </linearGradient>
             </defs>
           </svg>
         </div>
 
-        {/* Subtle Architectural Corner Viewfinder Marks */}
-        <span aria-hidden="true" className="pointer-events-none absolute top-5 left-5 sm:top-8 sm:left-8 w-4 h-4 border-t border-l border-white/25" />
-        <span aria-hidden="true" className="pointer-events-none absolute top-5 right-5 sm:top-8 sm:right-8 w-4 h-4 border-t border-r border-white/25" />
-        <span aria-hidden="true" className="pointer-events-none absolute bottom-5 left-5 sm:bottom-8 sm:left-8 w-4 h-4 border-b border-l border-white/25" />
-        <span aria-hidden="true" className="pointer-events-none absolute bottom-5 right-5 sm:bottom-8 sm:right-8 w-4 h-4 border-b border-r border-white/25" />
+        {/* Architectural Corner Viewfinder Marks */}
+        <span aria-hidden="true" className="pointer-events-none absolute top-5 left-5 sm:top-8 sm:left-8 w-4 h-4 border-t border-l border-[#F2EFE9]/25" />
+        <span aria-hidden="true" className="pointer-events-none absolute top-5 right-5 sm:top-8 sm:right-8 w-4 h-4 border-t border-r border-[#F2EFE9]/25" />
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-5 left-5 sm:bottom-8 sm:left-8 w-4 h-4 border-b border-l border-[#F2EFE9]/25" />
+        <span aria-hidden="true" className="pointer-events-none absolute bottom-5 right-5 sm:bottom-8 sm:right-8 w-4 h-4 border-b border-r border-[#F2EFE9]/25" />
 
         {/* Top Telemetry Bar */}
         <div
           ref={topBarRef}
-          className="relative z-20 flex items-center justify-between font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-[#A1A1AA]"
+          className="relative z-20 flex items-center justify-between font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.26em] text-[#9B968D]"
         >
-          <span className="inline-flex items-center gap-2.5 text-[#F5F5F5]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#8B5CF6] animate-pulse" />
+          <span className="inline-flex items-center gap-2.5 text-[#F2EFE9]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#E0522D] animate-pulse" />
             <span>{studioData.name}</span>
           </span>
-          <span className="hidden md:inline text-[#71717A]">06°12&apos;S · 106°50&apos;E</span>
-          <span className="text-[#71717A]">EST. {studioData.foundedYear}</span>
+          <span className="hidden md:inline text-[#635F57]">06°12&apos;S · 106°50&apos;E</span>
+          <span className="text-[#635F57]">EST. {studioData.foundedYear}</span>
         </div>
 
-        {/* Center Full-Resolution Vector Emblem + Liquid-Chrome Wordmark */}
+        {/* Center Full-Resolution Vector Emblem + Brushed Titanium Wordmark */}
         <div className="relative z-20 flex flex-col items-center justify-center text-center px-4">
-          {/* Infinite-Resolution Geometric V Monogram SVG */}
           <svg
             viewBox="0 0 88 88"
             className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 mb-6 sm:mb-8 overflow-visible"
@@ -318,18 +309,17 @@ export default function Preloader({ onComplete }) {
           >
             <defs>
               <linearGradient id="preVChrome" x1="10" y1="12" x2="78" y2="76" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#FFFFFF" />
-                <stop offset="48%" stopColor="#E4E4E7" />
-                <stop offset="100%" stopColor="#8B5CF6" />
+                <stop offset="0%" stopColor="#F2EFE9" />
+                <stop offset="54%" stopColor="#D6C7B2" />
+                <stop offset="100%" stopColor="#635F57" />
               </linearGradient>
               <linearGradient id="preVStroke" x1="10" y1="12" x2="78" y2="76" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#FFFFFF" />
-                <stop offset="60%" stopColor="#C4B5FD" />
-                <stop offset="100%" stopColor="#8B5CF6" />
+                <stop offset="0%" stopColor="#F2EFE9" />
+                <stop offset="65%" stopColor="#D6C7B2" />
+                <stop offset="100%" stopColor="#E0522D" />
               </linearGradient>
             </defs>
 
-            {/* Filled Chrome Layer */}
             <g ref={monogramFillRef}>
               <path
                 d="M12 18H28.5L44 58.2L59.5 18H76L50.4 74H37.6L12 18Z"
@@ -337,12 +327,10 @@ export default function Preloader({ onComplete }) {
               />
               <path
                 d="M37.6 74L44 58.2L50.4 74H37.6Z"
-                fill="#C4B5FD"
-                fillOpacity="0.72"
+                fill="#E0522D"
               />
             </g>
 
-            {/* Animated Vector Stroke Outline */}
             <path
               ref={monogramStrokeRef}
               d="M12 18H28.5L44 58.2L59.5 18H76L50.4 74H37.6L12 18Z"
@@ -352,14 +340,13 @@ export default function Preloader({ onComplete }) {
             />
           </svg>
 
-          {/* Full-Resolution Staggered Chrome VELTRIX Wordmark */}
           <div
             className="overflow-hidden py-1"
             style={{ perspective: '900px' }}
           >
             <div
               className="flex items-center justify-center font-display font-bold uppercase leading-none tracking-[0.14em] sm:tracking-[0.18em]"
-              style={{ fontSize: 'clamp(2.5rem, 8.6vw, 7.2rem)' }}
+              style={{ fontSize: 'clamp(2.4rem, 8.2vw, 6.8rem)' }}
             >
               {BRAND_LETTERS.map((letter, idx) => (
                 <span
@@ -375,18 +362,17 @@ export default function Preloader({ onComplete }) {
             </div>
           </div>
 
-          {/* Flanked Metallic HOUSE Sub-Wordmark */}
           <div className="mt-3 sm:mt-4 flex items-center justify-center gap-4 sm:gap-7 w-full max-w-md">
             <span
               ref={(el) => {
                 houseLinesRef.current[0] = el;
               }}
               style={{ transformOrigin: 'right center' }}
-              className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#8B5CF6]/80 block"
+              className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-[#D6C7B2]/70 block"
             />
             <span
               ref={houseRowRef}
-              className="font-mono text-xs sm:text-sm md:text-base uppercase text-[#F5F5F5] tracking-[0.46em] pl-[0.46em]"
+              className="font-mono text-xs sm:text-sm md:text-base uppercase text-[#F2EFE9] tracking-[0.46em] pl-[0.46em]"
             >
               HOUSE
             </span>
@@ -395,55 +381,53 @@ export default function Preloader({ onComplete }) {
                 houseLinesRef.current[1] = el;
               }}
               style={{ transformOrigin: 'left center' }}
-              className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#8B5CF6]/80 block"
+              className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-[#D6C7B2]/70 block"
             />
           </div>
 
-          {/* Subtle Editorial Tagline */}
           <p
             ref={taglineRef}
-            className="mt-5 font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.34em] text-[#71717A]"
+            className="mt-5 font-mono text-[9.5px] sm:text-[11px] uppercase tracking-[0.34em] text-[#635F57]"
           >
             {studioData.tagline}
           </p>
         </div>
 
-        {/* Bottom High-Craft Counter & Dual-Layer Luminous Progress Rail */}
+        {/* Bottom Precision Counter & Hairline Progress Track */}
         <div ref={bottomBarRef} className="relative z-20 w-full space-y-4">
           <div className="flex items-end justify-between gap-4">
             <div className="space-y-1">
-              <p className="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.26em] text-[#C4B5FD]">
+              <p className="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.26em] text-[#D6C7B2]">
                 {phaseLabel}
               </p>
-              <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#71717A]">
+              <p className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#635F57]">
                 {studioData.location}
               </p>
             </div>
 
             <div className="flex items-baseline gap-1.5 leading-none">
               <span
-                className="font-display font-medium tracking-[-0.045em] text-[#F5F5F5] tabular-nums"
+                className="font-display font-medium tracking-[-0.045em] text-[#F2EFE9] tabular-nums"
                 style={{ fontSize: 'clamp(2.8rem, 7vw, 5.5rem)' }}
               >
                 {formatted}
               </span>
-              <span className="font-mono text-xs sm:text-sm text-[#8B5CF6] tracking-[0.15em]">
+              <span className="font-mono text-xs sm:text-sm text-[#E0522D] tracking-[0.15em]">
                 %
               </span>
             </div>
           </div>
 
-          {/* Precision Luminous Progress Track */}
-          <div className="relative w-full h-[2px] bg-white/10 overflow-visible">
+          <div className="relative w-full h-[1.5px] bg-[#F2EFE9]/10 overflow-visible">
             <div
               ref={progressBarRef}
               style={{ transform: 'scaleX(0)', transformOrigin: 'left center' }}
-              className="w-full h-full bg-gradient-to-r from-[#8B5CF6] via-[#C4B5FD] to-[#FFFFFF]"
+              className="w-full h-full bg-gradient-to-r from-[#E0522D] via-[#D6C7B2] to-[#F2EFE9]"
             />
             <span
               ref={progressFlareRef}
               aria-hidden="true"
-              className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2.5 h-2.5 rounded-full bg-white shadow-[0_0_16px_4px_rgba(196,181,253,0.95)]"
+              className="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#F2EFE9]"
             />
           </div>
         </div>

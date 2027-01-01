@@ -17,8 +17,8 @@ const NotFoundPage = lazy(() => import('./pages/NotFoundPage'));
 
 function RouteLoader() {
   return (
-    <div className="min-h-[70vh] flex items-center justify-center bg-[#080808]">
-      <span className="font-mono text-xs uppercase tracking-[0.24em] text-[#71717A] animate-pulse">
+    <div className="min-h-[70vh] flex items-center justify-center bg-[#0B0B0A]">
+      <span className="font-mono text-xs uppercase tracking-[0.24em] text-[#635F57] animate-pulse">
         Loading Veltrix House...
       </span>
     </div>

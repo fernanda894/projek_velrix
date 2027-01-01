@@ -6,13 +6,13 @@ import { setCursorState } from '../../utils/animations';
 
 const VARIANTS = {
   primary:
-    'bg-[#F5F5F5] text-[#080808] border border-[#F5F5F5] hover:bg-[#8B5CF6] hover:border-[#8B5CF6] hover:text-[#F5F5F5]',
+    'bg-[#F2EFE9] text-[#0B0B0A] border border-[#F2EFE9] hover:bg-[#E0522D] hover:border-[#E0522D] hover:text-[#F2EFE9]',
   outline:
-    'bg-transparent text-[#F5F5F5] border border-white/20 hover:border-[#F5F5F5] hover:bg-[#F5F5F5] hover:text-[#080808]',
+    'bg-transparent text-[#F2EFE9] border border-[#F2EFE9]/20 hover:border-[#F2EFE9] hover:bg-[#F2EFE9] hover:text-[#0B0B0A]',
   accent:
-    'bg-[#8B5CF6] text-[#F5F5F5] border border-[#8B5CF6] hover:bg-[#C4B5FD] hover:border-[#C4B5FD] hover:text-[#080808]',
+    'bg-[#E0522D] text-[#F2EFE9] border border-[#E0522D] hover:bg-[#F2EFE9] hover:border-[#F2EFE9] hover:text-[#0B0B0A]',
   ghost:
-    'bg-transparent text-[#F5F5F5] border-0 border-b border-white/25 hover:border-[#8B5CF6] hover:text-[#C4B5FD] px-0 pb-1.5 pt-0',
+    'bg-transparent text-[#F2EFE9] border-0 border-b border-[#F2EFE9]/25 hover:border-[#E0522D] hover:text-[#D6C7B2] px-0 pb-1.5 pt-0',
 };
 
 const SIZES = {

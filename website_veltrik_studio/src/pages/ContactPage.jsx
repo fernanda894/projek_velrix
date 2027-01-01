@@ -7,7 +7,7 @@ export default function ContactPage() {
   }, []);
 
   return (
-    <div className="pt-16 sm:pt-20 bg-[#080808]">
+    <div className="pt-16 sm:pt-20 bg-[#0B0B0A]">
       <Contact />
     </div>
   );
