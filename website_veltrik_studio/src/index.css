@@ -1,0 +1,377 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   VELTRIX STUDIO — EDITORIAL DESIGN SYSTEM TOKENS (AWWWARDS REFINEMENT)
+   Panduan Edit Warna & Tipografi:
+   Ubah variabel CSS di bawah ini untuk mengganti palet warna, tipografi,
+   jarak padding, dan gaya border di seluruh website.
+   ========================================================================== */
+:root {
+  /* Palette Warna Utama */
+  --color-bg-primary: #080808;
+  --color-bg-secondary: #101010;
+  --color-surface: #161616;
+  --color-surface-elevated: #1c1c1c;
+
+  /* Tipografi Warna */
+  --color-text-primary: #f5f5f5;
+  --color-text-secondary: #a1a1aa;
+  --color-text-muted: #71717a;
+
+  /* Aksen Studio */
+  --color-accent-primary: #8b5cf6;
+  --color-accent-secondary: #c4b5fd;
+  --color-accent-soft: rgba(139, 92, 246, 0.12);
+
+  /* Border & Garis Pembatas Editorial */
+  --color-border: rgba(255, 255, 255, 0.1);
+  --color-border-strong: rgba(255, 255, 255, 0.24);
+  --border-thin: 1px solid var(--color-border);
+
+  /* Font Family */
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Manrope', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Skala Tipografi Editorial Responsif (clamp) */
+  --text-hero: clamp(2.15rem, 8.6vw, 9.2rem);
+  --text-display: clamp(2rem, 5.6vw, 5.6rem);
+  --text-heading: clamp(1.65rem, 3.6vw, 3.6rem);
+  --text-subheading: clamp(1.25rem, 2.1vw, 1.95rem);
+  --text-body-lg: clamp(1.05rem, 1.25vw, 1.28rem);
+  --text-body: clamp(0.95rem, 1vw, 1.04rem);
+  --text-label: clamp(0.68rem, 0.78vw, 0.76rem);
+
+  /* Spacing & Ritme Vertikal Generous */
+  --container-px: 20px;
+  --section-py: clamp(5.5rem, 11vw, 11.5rem);
+  --nav-height: 78px;
+
+  /* Motion & Transitions */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-editorial: cubic-bezier(0.76, 0, 0.24, 1);
+  --transition-fast: 240ms var(--ease-expo);
+  --transition-base: 480ms var(--ease-expo);
+  --transition-slow: 850ms var(--ease-editorial);
+}
+
+@media (min-width: 430px) {
+  :root {
+    --container-px: 24px;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    --container-px: 4vw;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --container-px: 5.5vw;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --container-px: 6.5vw;
+  }
+}
+
+/* ==========================================================================
+   BASE RESET & DOCUMENT STYLING
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  scroll-behavior: auto;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  line-height: 1.65;
+  overflow-x: clip;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  margin: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Accessible visible keyboard focus */
+:focus-visible {
+  outline: 1.5px solid var(--color-accent-primary);
+  outline-offset: 4px;
+}
+
+/* Custom Minimal Dark Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-primary);
+}
+
+/* ==========================================================================
+   LAYOUT & SWISS EDITORIAL UTILITIES
+   ========================================================================== */
+.site-container {
+  width: 100%;
+  padding-inline: var(--container-px);
+  margin-inline: auto;
+}
+
+.section-spacing {
+  padding-block: var(--section-py);
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.section-label::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background-color: var(--color-accent-primary);
+}
+
+.display-hero {
+  font-family: var(--font-display);
+  font-size: var(--text-hero);
+  line-height: 0.88;
+  letter-spacing: -0.048em;
+  font-weight: 600;
+}
+
+.display-section {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  line-height: 0.94;
+  letter-spacing: -0.042em;
+  font-weight: 500;
+}
+
+.display-heading {
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  line-height: 1.02;
+  letter-spacing: -0.032em;
+  font-weight: 500;
+}
+
+.text-stroke-editorial {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(245, 245, 245, 0.28);
+  transition: color var(--transition-base), -webkit-text-stroke-color var(--transition-base);
+}
+
+.text-stroke-editorial:hover {
+  color: var(--color-text-primary);
+  -webkit-text-stroke-color: var(--color-text-primary);
+}
+
+.text-stroke-hero {
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(245, 245, 245, 0.45);
+}
+
+/* Hairline architectural divider with GSAP draw-in class */
+.editorial-rule {
+  width: 100%;
+  height: 1px;
+  background-color: var(--color-border);
+  transform-origin: left center;
+}
+
+/* Masked line reveal helper */
+.reveal-mask {
+  overflow: hidden;
+  display: block;
+}
+
+/* Animated hover underline */
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.editorial-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.5s var(--ease-expo);
+}
+
+.editorial-link:hover::after,
+.editorial-link[data-active='true']::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Seamless edge feather mask for hero chrome monolith on #080808 */
+.hero-sculpture-mask {
+  -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 48%, transparent 94%);
+  mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000 48%, transparent 94%);
+}
+
+/* Subtle Film Grain Overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 160px 160px;
+}
+
+/* Brand metallic logo blend on pure dark surfaces */
+.brand-logo-chrome {
+  mix-blend-mode: lighten;
+  filter: contrast(1.1) brightness(1.04);
+}
+
+/* Refined vertical scroll indicator sweep */
+@keyframes scrollSweep {
+  0% {
+    transform: translateY(-100%);
+  }
+  50% {
+    transform: translateY(0%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.scroll-line-sweep {
+  animation: scrollSweep 2.2s cubic-bezier(0.76, 0, 0.24, 1) infinite;
+}
+
+/* Editorial sibling dim on desktop gallery hover */
+@media (hover: hover) and (pointer: fine) {
+  .collective-gallery:hover .collective-card:not(:hover) {
+    opacity: 0.62;
+  }
+}
+
+/* Hide default cursor on desktop only when custom cursor is mounted */
+@media (pointer: fine) and (hover: hover) {
+  body.has-custom-cursor,
+  body.has-custom-cursor a,
+  body.has-custom-cursor button {
+    cursor: none;
+  }
+}
+
+/* Editorial minimal bottom-line form controls */
+.editorial-input {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 0.9rem 0;
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  transition: border-color var(--transition-fast);
+  border-radius: 0;
+}
+
+.editorial-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.editorial-input:focus {
+  outline: none;
+  border-bottom-color: var(--color-accent-primary);
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

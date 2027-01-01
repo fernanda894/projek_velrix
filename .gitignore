@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build outputs
+dist/
+**/dist/
+dist-ssr/
+
+# Vercel local links
+.vercel/
+**/.vercel/
+
+# Environment & local runtime DB
+.env
+.env.local
+.env.*.local
+**/.env
+**/.env.local
+market_veltirx/server/data/db.json
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
