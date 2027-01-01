@@ -72,8 +72,8 @@ export default function AboutPage() {
         <div className="about-wide-photo relative aspect-[16/9] lg:aspect-[21/9] w-full overflow-hidden bg-[#121210]">
           <img
             src={studioData.assets.workspacePhoto}
-            alt="Veltrix House creative workspace interior in Jakarta"
-            className="w-full h-full object-cover"
+            alt="Veltrix House dual-monitor studio workstation in Jakarta"
+            className="w-full h-full object-cover object-[50%_58%]"
           />
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#635F57]">

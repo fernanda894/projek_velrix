@@ -10,7 +10,7 @@ export const studioData = {
   assets: {
     logoImage: '/images/brand/veltrix-logo.jpg',
     heroArtwork: '/images/hero/hero-chrome.jpg',
-    workspacePhoto: '/images/studio/studio-workspace.jpg',
+    workspacePhoto: '/images/studio/veltrix-house-studio.jpg',
   },
   hero: {
     topLabelLine1: 'INDEPENDENT DIGITAL HOUSE',

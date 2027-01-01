@@ -93,6 +93,6 @@ export const servicesData = [
       'Team Onboarding & Deployment Handoff',
     ],
     technologies: ['n8n', 'REST APIs', 'LLM Prompting', 'Veltrix Ecosystem'],
-    previewImage: '/images/studio/studio-workspace.jpg',
+    previewImage: '/images/studio/veltrix-house-studio.jpg',
   },
 ];
