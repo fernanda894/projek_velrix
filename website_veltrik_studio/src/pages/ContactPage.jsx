@@ -3,7 +3,7 @@ import Contact from '../sections/Contact';
 
 export default function ContactPage() {
   useEffect(() => {
-    document.title = 'Contact — VELTRIX STUDIO';
+    document.title = 'Contact — VELTRIX HOUSE';
   }, []);
 
   return (

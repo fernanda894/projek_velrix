@@ -11,7 +11,7 @@ import Contact from '../sections/Contact';
 
 export default function HomePage() {
   useEffect(() => {
-    document.title = 'VELTRIX STUDIO — Independent Digital Creative Studio';
+    document.title = 'VELTRIX HOUSE — Independent Digital Creative House';
   }, []);
 
   return (

@@ -42,7 +42,7 @@ export default function Navbar() {
 
   return (
     <div className="sticky top-0 z-40">
-      {/* Luxury Thin Ecosystem Bar — framing Veltrix Market + Veltrix Studio */}
+      {/* Luxury Thin Ecosystem Bar — framing Veltrix Market + Veltrix House */}
       <div className="bg-[#0B0B11] text-white/90 border-b border-white/10">
         <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 h-9 flex items-center justify-between gap-3 text-[11px]">
           <div className="flex items-center gap-2 min-w-0">
@@ -51,7 +51,7 @@ export default function Navbar() {
               <span>Ekosistem Veltrix</span>
             </span>
             <span className="text-slate-300 truncate hidden sm:inline">
-              Aset digital resmi Veltrix Studio · Lisensi komersial & unduh instan
+              Aset digital resmi Veltrix House · Lisensi komersial & unduh instan
             </span>
           </div>
 
@@ -70,7 +70,7 @@ export default function Navbar() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1 font-medium text-brand-200 hover:text-white transition-colors"
             >
-              <span>Butuh proyek custom? Veltrix Studio</span>
+              <span>Butuh proyek custom? Veltrix House</span>
               <ArrowUpRight className="w-3 h-3" />
             </a>
           </div>
@@ -121,9 +121,9 @@ export default function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1 text-[13px] font-medium text-slate-500 hover:text-slate-900 transition-colors pl-4 border-l border-slate-200"
-                title="Kunjungi Veltrix Studio (Divisi Agency & Custom)"
+                title="Kunjungi Veltrix House (Divisi Agency & Custom)"
               >
-                <span>Veltrix Studio</span>
+                <span>Veltrix House</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-brand-500" />
               </a>
             </nav>
@@ -181,8 +181,8 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={logoutTeam}
-                  title="Keluar dari sesi Tim Studio"
-                  aria-label="Keluar dari sesi Tim Studio"
+                  title="Keluar dari sesi Tim House"
+                  aria-label="Keluar dari sesi Tim House"
                   className="hidden sm:inline-flex p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors"
                 >
                   <LogOut className="w-4 h-4" />
@@ -192,11 +192,11 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setIsLoginModalOpen(true)}
-                title="Login khusus anggota Tim Veltrix Studio"
+                title="Login khusus anggota Tim Veltrix House"
                 className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-brand-300 bg-slate-50/80 hover:bg-brand-50/60 text-slate-700 hover:text-brand-700 text-[12.5px] font-semibold transition-all"
               >
                 <Lock className="w-3.5 h-3.5" />
-                <span>Tim Studio</span>
+                <span>Tim House</span>
               </button>
             )}
 
@@ -235,7 +235,7 @@ export default function Navbar() {
               rel="noopener noreferrer"
               className="flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-slate-50"
             >
-              <span>Veltrix Studio (Agency)</span>
+              <span>Veltrix House (Agency)</span>
               <ArrowUpRight className="w-4 h-4 text-brand-500" />
             </a>
 
@@ -274,7 +274,7 @@ export default function Navbar() {
                 className="w-full mt-2 inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-sm font-semibold"
               >
                 <Lock className="w-4 h-4" />
-                <span>Login Tim Veltrix Studio</span>
+                <span>Login Tim Veltrix House</span>
               </button>
             )}
           </div>

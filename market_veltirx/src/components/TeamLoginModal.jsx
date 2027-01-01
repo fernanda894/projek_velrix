@@ -5,7 +5,7 @@ import { marketApi } from '../services/api';
 
 const FALLBACK_TEAM = [
   { slug: 'muhammad-ananda', name: 'Muhammad Ananda', role: 'Founder & Creative Director', initials: 'MA' },
-  { slug: 'justin', name: 'Justin', role: 'Lead Web Engineer', initials: 'JS' },
+  { slug: 'fernanda-pratama', name: '𝑭𝒆𝒓𝒏𝒂𝒏𝒅𝒂 𝑷𝒓𝒂𝒕𝒂𝒎𝒂', role: 'Lead Web Engineer', initials: 'FP' },
   { slug: 'sutan', name: 'Sutan', role: 'Visual & Brand Designer', initials: 'ST' },
   { slug: 'dikimbuy', name: 'Dikimbuy', role: 'Content & Creative Strategist', initials: 'DK' },
 ];
@@ -53,7 +53,7 @@ export function TeamLoginForm({ onSuccess }) {
     <form onSubmit={handleSubmit} className="space-y-4">
       <div className="space-y-2">
         <label className="block text-xs font-semibold text-slate-700">
-          Pilih Anggota Tim Veltrix Studio
+          Pilih Anggota Tim Veltrix House
         </label>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
           {roster.map((member) => {
@@ -90,7 +90,7 @@ export function TeamLoginForm({ onSuccess }) {
 
       <div>
         <label className="block text-xs font-semibold text-slate-700 mb-1">
-          Passcode Akses Tim Studio *
+          Passcode Akses Tim House *
         </label>
         <div className="relative">
           <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -125,13 +125,13 @@ export function TeamLoginForm({ onSuccess }) {
         disabled={submitting || !passcode.trim()}
         className="w-full py-3 rounded-xl bg-gradient-to-r from-brand-600 to-violet-600 hover:from-brand-700 hover:to-violet-700 disabled:opacity-60 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 shadow-sm shadow-brand-600/20 transition-all"
       >
-        <span>{submitting ? 'Memverifikasi Akses...' : 'Masuk sebagai Tim Studio'}</span>
+        <span>{submitting ? 'Memverifikasi Akses...' : 'Masuk sebagai Tim House'}</span>
         <ArrowRight className="w-4 h-4" />
       </button>
 
       <p className="flex items-center justify-center gap-1.5 text-[11px] text-slate-400 pt-1">
         <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-        <span>Verifikasi sisi server · Hanya 4 anggota aktif Veltrix Studio</span>
+        <span>Verifikasi sisi server · Hanya 4 anggota aktif Veltrix House</span>
       </p>
     </form>
   );
@@ -156,7 +156,7 @@ export default function TeamLoginModal() {
               <Lock className="w-4 h-4" />
             </div>
             <div>
-              <h2 className="font-display font-bold text-base">Login Tim Veltrix Studio</h2>
+              <h2 className="font-display font-bold text-base">Login Tim Veltrix House</h2>
               <p className="text-[11px] text-slate-300">
                 Kelola katalog produk & brief proyek masuk
               </p>

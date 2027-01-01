@@ -54,7 +54,7 @@ const VALUE_PILLARS = [
   {
     icon: Code2,
     title: 'Kualitas Siap Produksi',
-    desc: 'Setiap template, workflow n8n, dan AI Skill dikurasi ketat oleh tim Veltrix Studio agar langsung berjalan rapi.',
+    desc: 'Setiap template, workflow n8n, dan AI Skill dikurasi ketat oleh tim Veltrix House agar langsung berjalan rapi.',
     tint: 'bg-brand-50 text-brand-600',
   },
   {
@@ -66,7 +66,7 @@ const VALUE_PILLARS = [
   {
     icon: Layers,
     title: 'Terhubung via Ekosistem API',
-    desc: 'Katalog Market tersinkron otomatis dengan studi kasus di Veltrix Studio—dari aset siap pakai hingga kustomisasi penuh.',
+    desc: 'Katalog Market tersinkron otomatis dengan studi kasus di Veltrix House—dari aset siap pakai hingga kustomisasi penuh.',
     tint: 'bg-sky-50 text-sky-600',
   },
   {
@@ -355,11 +355,11 @@ export default function ExplorePage() {
             {/* Floating glass pill bottom-right */}
             <div className="animate-float-delayed absolute bottom-6 right-7 z-20 px-3.5 py-2 rounded-2xl bg-slate-950/82 backdrop-blur-md border border-white/15 shadow-xl flex items-center gap-2.5 text-white">
               <div className="w-7 h-7 rounded-full bg-brand-500/30 border border-brand-400/40 flex items-center justify-center text-[10px] font-bold text-brand-200">
-                VS
+                VH
               </div>
               <div className="leading-tight">
                 <p className="text-[11px] font-semibold inline-flex items-center gap-1">
-                  Veltrix Studio
+                  Veltrix House
                   <BadgeCheck className="w-3.5 h-3.5 text-brand-400" />
                 </p>
                 <p className="text-[10px] text-slate-300">Official Creator Drops</p>
@@ -586,13 +586,13 @@ export default function ExplorePage() {
               <div className="space-y-2.5 max-w-xl">
                 <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.22em] text-brand-300">
                   <span className="w-2 h-2 rounded-full bg-brand-400" />
-                  Edisi Resmi · Veltrix Studio Collection
+                  Edisi Resmi · Veltrix House Collection
                 </span>
                 <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-white leading-tight">
                   Dari Studi Kasus Flagship ke Aset Siap Pakai
                 </h2>
                 <p className="text-sm text-slate-400 leading-relaxed">
-                  Karya eksplorasi unggulan <strong className="text-slate-200">Veltrix Studio</strong> kini tersedia dalam bentuk paket digital terkurasi yang bisa langsung kamu pakai—terhubung real-time lintas website lewat API.
+                  Karya eksplorasi unggulan <strong className="text-slate-200">Veltrix House</strong> kini tersedia dalam bentuk paket digital terkurasi yang bisa langsung kamu pakai—terhubung real-time lintas website lewat API.
                 </p>
               </div>
 
@@ -602,7 +602,7 @@ export default function ExplorePage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white hover:text-slate-950 border border-white/15 text-xs font-semibold tracking-wide transition-all self-start lg:self-auto"
               >
-                <span>Jelajahi Arsip Veltrix Studio</span>
+                <span>Jelajahi Arsip Veltrix House</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
             </div>
@@ -657,7 +657,7 @@ export default function ExplorePage() {
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-white/15 hover:border-brand-400 text-slate-300 hover:text-white text-[11px] font-medium transition-colors"
                         >
-                          <span>Studio</span>
+                          <span>House</span>
                           <ArrowUpRight className="w-3 h-3" />
                         </a>
                       </div>
@@ -761,13 +761,13 @@ export default function ExplorePage() {
           <div className="space-y-2 max-w-xl">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700">
               <Sparkles className="w-3.5 h-3.5" />
-              Portal Tim Veltrix Studio
+              Portal Tim Veltrix House
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
               Publikasikan aset digital baru ke katalog resmi
             </h2>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Sebagai anggota Tim Veltrix Studio, kamu bisa langsung menambahkan template web, workflow n8n, atau AI skill dan menyambungkannya ke studi kasus Studio.
+              Sebagai anggota Tim Veltrix House, kamu bisa langsung menambahkan template web, workflow n8n, atau AI skill dan menyambungkannya ke studi kasus House.
             </p>
           </div>
 
@@ -793,13 +793,13 @@ export default function ExplorePage() {
           <div className="space-y-2 max-w-xl">
             <span className="inline-flex items-center gap-1.5 text-xs font-bold text-brand-700">
               <Sparkles className="w-3.5 h-3.5" />
-              Dikurasi Resmi oleh Tim Veltrix Studio
+              Dikurasi Resmi oleh Tim Veltrix House
             </span>
             <h2 className="font-display text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
               Butuh kustomisasi penuh atau proyek digital eksklusif?
             </h2>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Seluruh aset di Veltrix Market dirancang langsung oleh tim inti Veltrix Studio. Konsultasikan proyek website, branding, atau workflow AI khusus untuk bisnismu.
+              Seluruh aset di Veltrix Market dirancang langsung oleh tim inti Veltrix House. Konsultasikan proyek website, branding, atau workflow AI khusus untuk bisnismu.
             </p>
           </div>
 
@@ -810,7 +810,7 @@ export default function ExplorePage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-brand-600 to-violet-600 hover:from-brand-700 hover:to-violet-700 text-white text-sm font-semibold shadow-md shadow-brand-600/20 transition-all"
             >
-              <span>Konsultasi dengan Veltrix Studio</span>
+              <span>Konsultasi dengan Veltrix House</span>
               <ArrowUpRight className="w-4 h-4" />
             </a>
             <a
@@ -819,7 +819,7 @@ export default function ExplorePage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 px-5 py-3 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-sm font-semibold transition-colors"
             >
-              <span>Kenali Tim Studio</span>
+              <span>Kenali Tim House</span>
             </a>
           </div>
         </section>

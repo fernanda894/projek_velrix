@@ -97,7 +97,7 @@ export default function AIChat() {
       {/* Terminal Panel */}
       <div
         role="dialog"
-        aria-label="VELTRIX AI Studio Terminal"
+        aria-label="VELTRIX AI House Terminal"
         aria-hidden={!isOpen}
         className={`mb-3 w-[calc(100vw-2rem)] sm:w-[400px] max-h-[74vh] flex flex-col bg-[#0A0A0A] border border-white/15 shadow-[0_28px_90px_rgba(0,0,0,0.9)] transition-all duration-300 ease-expo origin-bottom-right ${
           isOpen
@@ -256,7 +256,7 @@ export default function AIChat() {
             type="text"
             value={input}
             onChange={(e) => setInput(e.target.value)}
-            placeholder="Ask Veltrix Studio..."
+            placeholder="Ask Veltrix House..."
             aria-label="Message VELTRIX AI"
             className="flex-1 bg-transparent px-4 py-3 font-mono text-xs text-[#F5F5F5] placeholder:text-[#71717A] focus:outline-none"
           />

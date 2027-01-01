@@ -8,7 +8,7 @@ export default function AboutPage() {
   const pageRef = useRef(null);
 
   useEffect(() => {
-    document.title = 'About Studio — VELTRIX STUDIO';
+    document.title = 'About House — VELTRIX HOUSE';
   }, []);
 
   useGSAPAnimations(
@@ -39,7 +39,7 @@ export default function AboutPage() {
       {/* Monumental Editorial Manifesto Opening */}
       <section className="site-container pb-12 sm:pb-16">
         <div className="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-white/10">
-          <span className="section-label">ABOUT VELTRIX STUDIO</span>
+          <span className="section-label">ABOUT VELTRIX HOUSE</span>
           <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#71717A]">
             {studioData.location} / EST. {studioData.foundedYear}
           </span>
@@ -72,12 +72,12 @@ export default function AboutPage() {
         <div className="about-wide-photo relative aspect-[16/9] lg:aspect-[21/9] w-full overflow-hidden bg-[#101010]">
           <img
             src={studioData.assets.workspacePhoto}
-            alt="Veltrix Studio creative workspace interior in Jakarta"
+            alt="Veltrix House creative workspace interior in Jakarta"
             className="w-full h-full object-cover"
           />
         </div>
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#71717A]">
-          <span>FIG. 01 — Veltrix Studio Workspace</span>
+          <span>FIG. 01 — Veltrix House Workspace</span>
           <span>{studioData.tagline}</span>
         </div>
       </section>
@@ -87,7 +87,7 @@ export default function AboutPage() {
         <div className="site-container">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-14 pb-20 border-b border-white/10">
             <div className="lg:col-span-5 space-y-8">
-              <span className="section-label">STUDIO PROFILE</span>
+              <span className="section-label">HOUSE PROFILE</span>
               <dl className="border-t border-white/10">
                 {studioData.about.facts.map((fact) => (
                   <div

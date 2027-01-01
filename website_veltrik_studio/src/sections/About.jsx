@@ -131,7 +131,7 @@ export default function About({ showButton = true }) {
               <div className="about-image-frame relative aspect-[16/10.5] w-full overflow-hidden bg-[#101010]">
                 <img
                   src={studioData.assets.workspacePhoto}
-                  alt="Veltrix Studio creative workspace interior in Jakarta"
+                  alt="Veltrix House creative workspace interior in Jakarta"
                   loading="lazy"
                   decoding="async"
                   className="about-parallax-img w-full h-[114%] -mt-[7%] object-cover"

@@ -5,7 +5,7 @@ import Button from '../components/ui/Button';
 
 export default function TeamPage() {
   useEffect(() => {
-    document.title = 'Our Team — VELTRIX STUDIO';
+    document.title = 'Our Team — VELTRIX HOUSE';
   }, []);
 
   return (

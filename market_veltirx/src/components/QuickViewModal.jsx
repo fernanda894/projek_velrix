@@ -65,7 +65,7 @@ export default function QuickViewModal() {
             </span>
             {asset.studioProjectSlug && (
               <span className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-900 text-brand-200 text-[11px] font-medium">
-                Official Veltrix Studio
+                Official Veltrix House
               </span>
             )}
           </div>
@@ -195,17 +195,17 @@ export default function QuickViewModal() {
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5">
                   <div className="w-8 h-8 rounded-full bg-brand-100 text-brand-700 font-bold text-[11px] flex items-center justify-center">
-                    {asset.creator?.initials || 'VS'}
+                    {asset.creator?.initials || 'VH'}
                   </div>
                   <div>
                     <p className="text-xs font-semibold text-slate-900 inline-flex items-center gap-1">
-                      {asset.creator?.name || 'Veltrix Studio'}
+                      {asset.creator?.name || 'Veltrix House'}
                       {asset.creator?.verified && (
                         <BadgeCheck className="w-3.5 h-3.5 text-brand-600" />
                       )}
                     </p>
                     <p className="text-[11px] text-slate-400">
-                      {asset.creator?.handle || '@veltrix.studio'}
+                      {asset.creator?.handle || '@veltrix.house'}
                     </p>
                   </div>
                 </div>

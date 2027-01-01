@@ -83,7 +83,7 @@ export function getAssetPreviewSnippet(asset) {
 > Official Veltrix AI Skill · v${asset.version || '1.0.0'}
 
 ## Role & Objective
-Kamu adalah spesialis senior untuk ${asset.title}. Evaluasi input pengguna secara terstruktur, berikan rekomendasi konkret, dan pertahankan konsistensi standar Veltrix Studio.
+Kamu adalah spesialis senior untuk ${asset.title}. Evaluasi input pengguna secara terstruktur, berikan rekomendasi konkret, dan pertahankan konsistensi standar Veltrix House.
 
 ## Input Schema
 - **Brand / Product Context**: Ringkasan target audiens & nilai utama
@@ -105,7 +105,7 @@ Version: v${asset.version || '1.0.0'} | License: Commercial
 ====================================================
 
 [SYSTEM CONTEXT]
-Act as a senior art director & digital strategist from Veltrix Studio.
+Act as a senior art director & digital strategist from Veltrix House.
 
 [MASTER PROMPT #01]
 Create a cohesive direction for {{BRAND_NAME}} focused on:

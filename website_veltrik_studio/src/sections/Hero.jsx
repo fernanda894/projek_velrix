@@ -124,7 +124,7 @@ export default function Hero() {
   return (
     <section
       ref={sectionRef}
-      aria-label="Veltrix Studio Hero"
+      aria-label="Veltrix House Hero"
       className="relative min-h-[100svh] flex flex-col justify-between pt-24 sm:pt-28 lg:pt-32 pb-8 sm:pb-10 overflow-hidden bg-[#080808]"
     >
       {/* Pure Unobstructed Sculptural Dark-Chrome Monolith (Screen-blended into #080808) */}
@@ -194,7 +194,7 @@ export default function Hero() {
             <div className="hero-sculpture-enter relative w-[70vw] max-w-[270px] aspect-square">
               <img
                 src={studioData.assets.heroArtwork}
-                alt="Sculptural dark chrome geometric V visual artwork for Veltrix Studio"
+                alt="Sculptural dark chrome geometric V visual artwork for Veltrix House"
                 fetchPriority="high"
                 className="hero-sculpture-mask w-full h-full object-contain mix-blend-screen"
               />

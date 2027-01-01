@@ -16,7 +16,7 @@ export default function WorkPage() {
   const [hoveredProject, setHoveredProject] = useState(projectData[0] || null);
 
   useEffect(() => {
-    document.title = 'Work & Concept Case Studies — VELTRIX STUDIO';
+    document.title = 'Work & Concept Case Studies — VELTRIX HOUSE';
   }, []);
 
   const filteredProjects = useMemo(() => {

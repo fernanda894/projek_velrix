@@ -3,7 +3,7 @@ import Button from '../components/ui/Button';
 
 export default function NotFoundPage() {
   useEffect(() => {
-    document.title = '404 — Page Not Found | VELTRIX STUDIO';
+    document.title = '404 — Page Not Found | VELTRIX HOUSE';
   }, []);
 
   return (

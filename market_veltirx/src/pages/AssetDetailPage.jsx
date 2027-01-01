@@ -252,18 +252,18 @@ export default function AssetDetailPage() {
             </div>
           )}
 
-          {/* Cross-Site Bridge Card if linked to Veltrix Studio Case Study */}
+          {/* Cross-Site Bridge Card if linked to Veltrix House Case Study */}
           {asset.studioProjectSlug && (
             <div className="rounded-2xl bg-[#0B0B11] bg-dark-grid text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-white/10 shadow-xl">
               <div className="space-y-1">
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-300">
-                  Official Case Study · Veltrix Studio
+                  Official Case Study · Veltrix House
                 </span>
                 <p className="font-display font-semibold text-base text-white">
                   Lihat studi kasus lengkap proyek {asset.studioProjectSlug.toUpperCase()}
                 </p>
                 <p className="text-xs text-slate-400">
-                  Aset ini diadaptasi langsung dari eksplorasi desain resmi di website Veltrix Studio.
+                  Aset ini diadaptasi langsung dari eksplorasi desain resmi di website Veltrix House.
                 </p>
               </div>
               <a
@@ -272,7 +272,7 @@ export default function AssetDetailPage() {
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-brand-100 text-xs font-semibold transition-colors shrink-0"
               >
-                <span>Buka di Studio</span>
+                <span>Buka di House</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             </div>
@@ -379,16 +379,16 @@ export default function AssetDetailPage() {
           <div className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 rounded-full bg-gradient-to-br from-brand-100 to-violet-200 text-brand-800 font-bold text-xs flex items-center justify-center">
-                {asset.creator?.initials || 'VS'}
+                {asset.creator?.initials || 'VH'}
               </div>
               <div>
                 <p className="text-sm font-semibold text-slate-900 inline-flex items-center gap-1">
-                  <span>{asset.creator?.name || 'Veltrix Studio'}</span>
+                  <span>{asset.creator?.name || 'Veltrix House'}</span>
                   {asset.creator?.verified && (
                     <BadgeCheck className="w-4 h-4 text-brand-600" />
                   )}
                 </p>
-                <p className="text-xs text-slate-400">{asset.creator?.handle || '@veltrix.studio'}</p>
+                <p className="text-xs text-slate-400">{asset.creator?.handle || '@veltrix.house'}</p>
               </div>
             </div>
             <a

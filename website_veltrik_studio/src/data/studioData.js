@@ -1,6 +1,6 @@
 export const studioData = {
-  name: 'VELTRIX STUDIO',
-  tagline: 'Independent Digital Creative Studio',
+  name: 'VELTRIX HOUSE',
+  tagline: 'Independent Digital Creative House',
   location: 'Jakarta, Indonesia',
   foundedYear: '2025',
   availability: {
@@ -13,12 +13,12 @@ export const studioData = {
     workspacePhoto: '/images/studio/studio-workspace.jpg',
   },
   hero: {
-    topLabelLine1: 'INDEPENDENT DIGITAL STUDIO',
+    topLabelLine1: 'INDEPENDENT DIGITAL HOUSE',
     topLabelLine2: 'PART OF VELTRIX ECOSYSTEM',
     headlineLines: ['DIGITAL', 'CRAFT THAT', 'ENDURES.'],
     description:
-      'We are an independent creative studio in Indonesia building distinctive websites, brand systems, and interactive digital products with editorial precision.',
-    brandStatement: ['VELTRIX STUDIO', 'JAKARTA'],
+      'We are an independent creative house in Indonesia building distinctive websites, brand systems, and interactive digital products with editorial precision.',
+    brandStatement: ['VELTRIX HOUSE', 'JAKARTA'],
     primaryCta: {
       label: 'Explore Work',
       to: '/work',
@@ -29,10 +29,10 @@ export const studioData = {
     },
   },
   about: {
-    sectionLabel: '01 / THE STUDIO',
+    sectionLabel: '01 / THE HOUSE',
     headingLines: ['Small team.', 'Big ideas.', 'Real impact.'],
     leadDescription:
-      'Veltrix Studio pairs editorial art direction with disciplined frontend engineering—transforming ambitious concepts into fast, tactile, and memorable digital experiences.',
+      'Veltrix House pairs editorial art direction with disciplined frontend engineering—transforming ambitious concepts into fast, tactile, and memorable digital experiences.',
     extendedStory: [
       'Founded in Indonesia as the creative agency arm of the Veltrix Ecosystem, we operate as a tight-knit multidisciplinary collective rather than a bloated traditional agency.',
       'Every project is led directly by the designers, engineers, and strategists building the work—eliminating translation layers between creative vision and production code.',
@@ -43,7 +43,7 @@ export const studioData = {
       { label: 'Base', value: 'Jakarta, ID' },
       { label: 'Collective', value: '05 Multidisciplinary Seats' },
       { label: 'Focus', value: 'Web, UI/UX, Brand & Motion' },
-      { label: 'Ecosystem', value: 'Veltrix Studio & Market' },
+      { label: 'Ecosystem', value: 'Veltrix House & Market' },
     ],
     principles: [
       {
@@ -88,7 +88,7 @@ export const studioData = {
     sectionLabel: '05 / GET IN TOUCH',
     headingLines: ["LET'S BUILD", 'SOMETHING', 'DISTINCT.'],
     subHeading: 'Tell us what you are shaping next.',
-    email: 'hello@veltrixstudio.id',
+    email: 'hello@veltrixhouse.id',
     whatsappNumber: '6281234567890',
     whatsappDisplay: '+62 812-3456-7890',
     responseNote:
@@ -108,10 +108,11 @@ export const studioData = {
     ],
   },
   socials: [
-    { name: 'Instagram', handle: '@veltrixstudio.id', url: 'https://instagram.com' },
-    { name: 'GitHub', handle: '@fernanda894', url: 'https://github.com/fernanda894' },
-    { name: 'LinkedIn', handle: 'Veltrix Studio', url: 'https://linkedin.com' },
-    { name: 'WhatsApp', handle: '+62 812-3456-7890', url: 'https://wa.me/6281234567890' },
+    {
+      name: 'Instagram',
+      handle: '@veltrix.house',
+      url: 'https://www.instagram.com/veltrix.house?knvt=M3Bia3JwbjBxOG93&utm_source=qr',
+    },
   ],
   footer: {
     credit: 'Designed & Engineered in Indonesia',

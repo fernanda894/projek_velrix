@@ -40,7 +40,7 @@ export const projectData = [
         caption: 'Dark Chrome Material & Specular Lighting Exploration',
       },
     ],
-    teamSlugs: ['muhammad-ananda', 'justin', 'sutan'],
+    teamSlugs: ['muhammad-ananda', 'fernanda-pratama', 'sutan'],
     liveUrl: '',
   },
   {
@@ -120,7 +120,7 @@ export const projectData = [
         caption: 'Responsive Grid & Component Architecture Study',
       },
     ],
-    teamSlugs: ['muhammad-ananda', 'justin', 'dikimbuy'],
+    teamSlugs: ['muhammad-ananda', 'fernanda-pratama', 'dikimbuy'],
     liveUrl: '',
   },
   {
@@ -162,7 +162,7 @@ export const projectData = [
         caption: 'Interior Lighting & Editorial Proportion Reference',
       },
     ],
-    teamSlugs: ['muhammad-ananda', 'sutan', 'justin'],
+    teamSlugs: ['muhammad-ananda', 'sutan', 'fernanda-pratama'],
     liveUrl: '',
   },
 ];

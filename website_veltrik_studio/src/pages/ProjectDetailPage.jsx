@@ -16,9 +16,9 @@ export default function ProjectDetailPage() {
 
   useEffect(() => {
     if (project) {
-      document.title = `${project.name} — ${project.category} | VELTRIX STUDIO`;
+      document.title = `${project.name} — ${project.category} | VELTRIX HOUSE`;
     } else {
-      document.title = 'Project Not Found — VELTRIX STUDIO';
+      document.title = 'Project Not Found — VELTRIX HOUSE';
     }
   }, [project]);
 
@@ -231,7 +231,7 @@ export default function ProjectDetailPage() {
                 to="/team"
                 className="editorial-link font-mono text-[11px] uppercase tracking-[0.2em] text-[#A1A1AA] hover:text-[#F5F5F5]"
               >
-                Full Studio Team
+                Full House Team
               </Link>
             </div>
 

@@ -19,7 +19,7 @@ function RouteLoader() {
   return (
     <div className="min-h-[70vh] flex items-center justify-center bg-[#080808]">
       <span className="font-mono text-xs uppercase tracking-[0.24em] text-[#71717A] animate-pulse">
-        Loading Veltrix Studio...
+        Loading Veltrix House...
       </span>
     </div>
   );

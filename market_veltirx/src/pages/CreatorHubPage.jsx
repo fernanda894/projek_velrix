@@ -34,7 +34,7 @@ export default function CreatorHubPage() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    document.title = 'Pusat Kreator (Tim Studio) — Veltrix Market';
+    document.title = 'Pusat Kreator (Tim House) — Veltrix Market';
   }, []);
 
   useEffect(() => {
@@ -85,12 +85,12 @@ export default function CreatorHubPage() {
   if (!authChecked) {
     return (
       <main className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 py-16 text-center text-sm text-slate-400">
-        Memverifikasi sesi Tim Veltrix Studio...
+        Memverifikasi sesi Tim Veltrix House...
       </main>
     );
   }
 
-  // Gate eksklusif untuk pengunjung umum yang belum login sebagai Tim Veltrix Studio
+  // Gate eksklusif untuk pengunjung umum yang belum login sebagai Tim Veltrix House
   if (!isTeamMember) {
     return (
       <main className="max-w-[540px] mx-auto px-4 sm:px-6 py-12 space-y-6">
@@ -106,7 +106,7 @@ export default function CreatorHubPage() {
           <div className="px-6 py-6 bg-gradient-to-br from-[#0B0B11] via-[#131124] to-brand-900 text-white space-y-2.5">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-brand-600/30 border border-brand-400/40 text-brand-200 text-[11px] font-semibold">
               <ShieldAlert className="w-3.5 h-3.5" />
-              <span>Akses Terbatas · Khusus Tim Veltrix Studio</span>
+              <span>Akses Terbatas · Khusus Tim Veltrix House</span>
             </span>
             <h1 className="font-display text-2xl font-bold tracking-tight">
               Portal Manajemen Produk
@@ -119,7 +119,7 @@ export default function CreatorHubPage() {
                 rel="noopener noreferrer"
                 className="text-brand-200 underline hover:text-white"
               >
-                Veltrix Studio
+                Veltrix House
               </a>{' '}
               yang dapat menambah, menghapus produk, dan melihat brief klien masuk.
             </p>
@@ -180,7 +180,7 @@ export default function CreatorHubPage() {
             Halo, {dashboard.creator.name}
           </h1>
           <p className="text-sm text-slate-500">
-            Kelola katalog aset digital resmi, pantau pesanan, dan lihat brief custom dari Veltrix Studio.
+            Kelola katalog aset digital resmi, pantau pesanan, dan lihat brief custom dari Veltrix House.
           </p>
         </div>
 
@@ -235,7 +235,7 @@ export default function CreatorHubPage() {
             Katalog Aset Terpublikasi ({dashboard.assets.length})
           </h2>
           <span className="font-mono text-[11px] text-emerald-600">
-            Protected · Studio Team Only
+            Protected · Veltrix House Team Only
           </span>
         </div>
 
@@ -247,7 +247,7 @@ export default function CreatorHubPage() {
                 <th className="px-4 py-3 font-semibold">Kategori</th>
                 <th className="px-4 py-3 font-semibold">Harga</th>
                 <th className="px-4 py-3 font-semibold">Unduhan</th>
-                <th className="px-4 py-3 font-semibold">Sinkron Studio</th>
+                <th className="px-4 py-3 font-semibold">Sinkron House</th>
                 <th className="px-6 py-3 font-semibold text-right">Aksi</th>
               </tr>
             </thead>
@@ -262,7 +262,7 @@ export default function CreatorHubPage() {
                       {asset.title}
                     </Link>
                     <p className="text-xs text-slate-400 font-mono">
-                      .{asset.fileFormat} · {asset.creator?.name || 'Veltrix Studio'}
+                      .{asset.fileFormat} · {asset.creator?.name || 'Veltrix House'}
                     </p>
                   </td>
                   <td className="px-4 py-3.5 text-slate-600">{asset.category}</td>
@@ -304,13 +304,13 @@ export default function CreatorHubPage() {
         </div>
       </section>
 
-      {/* Incoming Briefs from Veltrix Studio via Shared API */}
+      {/* Incoming Briefs from Veltrix House via Shared API */}
       <section className="rounded-2xl border border-slate-200/80 bg-white overflow-hidden shadow-card">
         <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
           <div className="flex items-center gap-2">
             <MessageSquare className="w-4 h-4 text-brand-600" />
             <h2 className="font-display font-bold text-base text-slate-900">
-              Brief Proyek Masuk dari Veltrix Studio ({dashboard.inquiries.length})
+              Brief Proyek Masuk dari Veltrix House ({dashboard.inquiries.length})
             </h2>
           </div>
           <span className="font-mono text-[11px] text-slate-400">Protected · GET /api/inquiries</span>
@@ -326,7 +326,7 @@ export default function CreatorHubPage() {
                 rel="noopener noreferrer"
                 className="text-brand-600 font-medium hover:underline"
               >
-                Veltrix Studio Contact
+                Veltrix House Contact
               </a>{' '}
               akan otomatis tersimpan di sini via API.
             </p>

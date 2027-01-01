@@ -12,23 +12,23 @@ export const STUDIO_TEAM_MEMBERS = [
     name: 'Muhammad Ananda',
     role: 'Founder & Creative Director',
     division: 'Direction & Ecosystem Architecture',
-    email: 'ananda@veltrixstudio.id',
-    handle: '@fernanda894',
+    email: 'ananda@veltrixhouse.id',
+    handle: '@muhmdananda_',
     initials: 'MA',
     verified: true,
-    aliases: ['ananda', 'fernanda894', 'muhammad-ananda'],
+    aliases: ['ananda', 'muhmdananda_', 'fernanda894', 'muhammad-ananda', 'ananda@veltrixstudio.id'],
   },
   {
     id: 'member-02',
-    slug: 'justin',
-    name: 'Justin',
+    slug: 'fernanda-pratama',
+    name: '𝑭𝒆𝒓𝒏𝒂𝒏𝒅𝒂 𝑷𝒓𝒂𝒕𝒂𝒎𝒂',
     role: 'Lead Web Engineer',
     division: 'Frontend Architecture & Performance',
-    email: 'justin@veltrixstudio.id',
-    handle: '@justin.dev',
-    initials: 'JS',
+    email: 'fernanda@veltrixhouse.id',
+    handle: '@fernanda.dev',
+    initials: 'FP',
     verified: true,
-    aliases: ['justin', 'justin.dev'],
+    aliases: ['fernanda', 'fernanda-pratama', 'fernanda.dev', 'justin', 'justin.dev', 'justin@veltrixstudio.id'],
   },
   {
     id: 'member-03',
@@ -36,11 +36,11 @@ export const STUDIO_TEAM_MEMBERS = [
     name: 'Sutan',
     role: 'Visual & Brand Designer',
     division: 'Brand Identity & Art Direction',
-    email: 'sutan@veltrixstudio.id',
+    email: 'sutan@veltrixhouse.id',
     handle: '@sutan.visual',
     initials: 'ST',
     verified: true,
-    aliases: ['sutan', 'sutan.visual'],
+    aliases: ['sutan', 'sutan.visual', 'sutan@veltrixstudio.id'],
   },
   {
     id: 'member-04',
@@ -48,11 +48,11 @@ export const STUDIO_TEAM_MEMBERS = [
     name: 'Dikimbuy',
     role: 'Content & Creative Strategist',
     division: 'Storytelling, Copy & Digital Growth',
-    email: 'dikimbuy@veltrixstudio.id',
+    email: 'dikimbuy@veltrixhouse.id',
     handle: '@dikimbuy',
     initials: 'DK',
     verified: true,
-    aliases: ['dikimbuy'],
+    aliases: ['dikimbuy', 'dikimbuy@veltrixstudio.id'],
   },
 ];
 
@@ -164,7 +164,7 @@ export function authenticateStudioMember(identifier, passcode) {
     return {
       ok: false,
       status: 401,
-      message: 'Akses ditolak. Akun tidak terdaftar sebagai anggota Tim Veltrix Studio.',
+      message: 'Akses ditolak. Akun tidak terdaftar sebagai anggota Tim Veltrix House.',
     };
   }
 
@@ -251,7 +251,7 @@ export function requireStudioTeam(req, res, next) {
   const member = verifyMemberToken(token);
   if (!member) {
     return res.status(401).json({
-      message: 'Akses ditolak. Fitur ini khusus untuk anggota Tim Veltrix Studio yang sudah login.',
+      message: 'Akses ditolak. Fitur ini khusus untuk anggota Tim Veltrix House yang sudah login.',
     });
   }
   req.studioMember = member;

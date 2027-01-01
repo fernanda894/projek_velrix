@@ -12,11 +12,11 @@ const CATEGORY_OPTIONS = [
 ];
 
 const STUDIO_PROJECTS = [
-  { value: '', label: 'Tidak terhubung ke studi kasus Studio' },
-  { value: 'orbit', label: 'ORBIT — SaaS Dashboard (Veltrix Studio)' },
-  { value: 'forma', label: 'FORMA — Architecture (Veltrix Studio)' },
-  { value: 'aether', label: 'AETHER — Spatial Audio (Veltrix Studio)' },
-  { value: 'noir', label: 'NOIR — Fashion Identity (Veltrix Studio)' },
+  { value: '', label: 'Tidak terhubung ke studi kasus House' },
+  { value: 'orbit', label: 'ORBIT — SaaS Dashboard (Veltrix House)' },
+  { value: 'forma', label: 'FORMA — Architecture (Veltrix House)' },
+  { value: 'aether', label: 'AETHER — Spatial Audio (Veltrix House)' },
+  { value: 'noir', label: 'NOIR — Fashion Identity (Veltrix House)' },
 ];
 
 export default function SellAssetModal() {
@@ -92,7 +92,7 @@ export default function SellAssetModal() {
                 Jual Aset Digital Baru
               </h2>
               <p className="text-xs text-slate-500">
-                Dipublikasikan oleh <strong className="text-slate-700">{teamMember?.name}</strong> (Tim Veltrix Studio)
+                Dipublikasikan oleh <strong className="text-slate-700">{teamMember?.name}</strong> (Tim Veltrix House)
               </p>
             </div>
           </div>
@@ -195,7 +195,7 @@ export default function SellAssetModal() {
 
             <div>
               <label className="block text-xs font-semibold text-slate-700 mb-1">
-                Tautkan ke Proyek Veltrix Studio
+                Tautkan ke Proyek Veltrix House
               </label>
               <select
                 value={studioProjectSlug}
@@ -214,7 +214,7 @@ export default function SellAssetModal() {
           <div className="rounded-xl bg-brand-50/70 border border-brand-100 p-3 flex items-start gap-2.5 text-xs text-brand-800">
             <Sparkles className="w-4 h-4 text-brand-600 shrink-0 mt-0.5" />
             <span>
-              Jika kamu menautkan ke proyek Studio (mis. <strong>NOIR</strong>), aset ini akan otomatis muncul di halaman studi kasus website <strong>Veltrix Studio</strong> lewat REST API.
+              Jika kamu menautkan ke proyek House (mis. <strong>NOIR</strong>), aset ini akan otomatis muncul di halaman studi kasus website <strong>Veltrix House</strong> lewat REST API.
             </span>
           </div>
 

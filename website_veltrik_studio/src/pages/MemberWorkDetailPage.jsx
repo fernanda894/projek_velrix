@@ -29,9 +29,9 @@ export default function MemberWorkDetailPage() {
 
   useEffect(() => {
     if (resolved) {
-      document.title = `${resolved.work.title} — ${resolved.member.name} | VELTRIX STUDIO`;
+      document.title = `${resolved.work.title} — ${resolved.member.name} | VELTRIX HOUSE`;
     } else {
-      document.title = 'Work Not Found — VELTRIX STUDIO';
+      document.title = 'Work Not Found — VELTRIX HOUSE';
     }
   }, [resolved]);
 
@@ -160,7 +160,7 @@ export default function MemberWorkDetailPage() {
                 <span>Core Standard</span>
               </dt>
               <dd className="font-display text-xl font-medium text-[#C4B5FD] m-0">
-                {work.highlightMetric || 'Veltrix Studio Craft'}
+                {work.highlightMetric || 'Veltrix House Craft'}
               </dd>
             </div>
           </dl>
@@ -271,7 +271,7 @@ export default function MemberWorkDetailPage() {
                   Ingin website seperti ini untuk brand Anda?
                 </p>
                 <p className="text-sm text-[#A1A1AA] mt-1 font-light">
-                  Diskusikan kebutuhan, timeline, dan konsep langsung bersama tim Veltrix Studio.
+                  Diskusikan kebutuhan, timeline, dan konsep langsung bersama tim Veltrix House.
                 </p>
               </div>
               <div className="flex flex-wrap gap-3 shrink-0">

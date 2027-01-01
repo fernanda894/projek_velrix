@@ -94,7 +94,7 @@ export default function Navbar() {
             className="group flex items-center gap-3 shrink-0"
             onMouseEnter={() => setCursorState('HOME', true)}
             onMouseLeave={() => setCursorState('', false)}
-            aria-label="Veltrix Studio Home"
+            aria-label="Veltrix House Home"
           >
             <VMonogram className="w-7 h-7 transition-transform duration-500 ease-expo group-hover:scale-105" />
             <div className="flex items-baseline gap-2 leading-none">
@@ -102,7 +102,7 @@ export default function Navbar() {
                 VELTRIX
               </span>
               <span className="font-mono text-[10px] tracking-[0.26em] uppercase text-[#71717A] group-hover:text-[#C4B5FD] transition-colors">
-                STUDIO
+                HOUSE
               </span>
             </div>
           </Link>

@@ -50,7 +50,7 @@ export function MarketProvider({ children }) {
     }
   }, [cart]);
 
-  // Verifikasi sesi Tim Veltrix Studio saat halaman dimuat
+  // Verifikasi sesi Tim Veltrix House saat halaman dimuat
   useEffect(() => {
     let active = true;
     const token = getAuthToken();
@@ -100,7 +100,7 @@ export function MarketProvider({ children }) {
   const setIsSellModalOpen = useCallback(
     (nextOpen) => {
       if (nextOpen && !teamMember) {
-        showToast('Khusus anggota Tim Veltrix Studio. Silakan login terlebih dahulu.', 'error');
+        showToast('Khusus anggota Tim Veltrix House. Silakan login terlebih dahulu.', 'error');
         setIsLoginModalOpen(true);
         return;
       }
@@ -115,7 +115,7 @@ export function MarketProvider({ children }) {
       setAuthToken(res.token);
       setTeamMember(res.member);
       setIsLoginModalOpen(false);
-      showToast(`Selamat datang kembali, ${res.member.name} (Tim Veltrix Studio).`, 'success');
+      showToast(`Selamat datang kembali, ${res.member.name} (Tim Veltrix House).`, 'success');
       return res.member;
     },
     [showToast]
@@ -130,7 +130,7 @@ export function MarketProvider({ children }) {
     clearAuthToken();
     setTeamMember(null);
     setIsSellModalOpenState(false);
-    showToast('Sesi Tim Veltrix Studio telah keluar.', 'default');
+    showToast('Sesi Tim Veltrix House telah keluar.', 'default');
   }, [showToast]);
 
   const addToCart = useCallback(

@@ -11,7 +11,7 @@ export default function Footer() {
   return (
     <footer className="mt-20 border-t border-slate-100 bg-slate-50/70">
       <div className="max-w-[1220px] mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-        {/* Ecosystem Bridge Banner: Veltrix Studio as Part of Veltrix */}
+        {/* Ecosystem Bridge Banner: Veltrix House as Part of Veltrix */}
         <div className="rounded-2xl bg-[#0D0D12] text-white p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 border border-white/10">
           <div className="space-y-2 max-w-xl">
             <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-brand-300">
@@ -22,7 +22,7 @@ export default function Footer() {
               Butuh website, UI/UX, atau sistem AI custom?
             </h3>
             <p className="text-sm text-slate-400 leading-relaxed">
-              <strong className="text-slate-200 font-medium">Veltrix Studio</strong> adalah divisi studio kreatif di bawah ekosistem Veltrix yang menangani proyek flagship, branding, dan kustomisasi penuh dari aset yang ada di Veltrix Market.
+              <strong className="text-slate-200 font-medium">Veltrix House</strong> adalah divisi studio kreatif di bawah ekosistem Veltrix yang menangani proyek flagship, branding, dan kustomisasi penuh dari aset yang ada di Veltrix Market.
             </p>
           </div>
 
@@ -32,7 +32,7 @@ export default function Footer() {
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white text-slate-950 hover:bg-brand-100 font-semibold text-sm transition-colors shrink-0"
           >
-            <span>Kunjungi Veltrix Studio</span>
+            <span>Kunjungi Veltrix House</span>
             <ArrowUpRight className="w-4 h-4" />
           </a>
         </div>
@@ -65,7 +65,7 @@ export default function Footer() {
                   className="inline-flex items-center gap-1.5 hover:text-brand-600 transition-colors"
                 >
                   <Lock className="w-3 h-3" />
-                  <span>Portal Tim Studio</span>
+                  <span>Portal Tim House</span>
                 </Link>
               </li>
             </ul>
@@ -81,7 +81,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:text-brand-600 transition-colors"
                 >
-                  Veltrix Studio <ArrowUpRight className="w-3.5 h-3.5" />
+                  Veltrix House <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </li>
               <li>
@@ -91,7 +91,7 @@ export default function Footer() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:text-brand-600 transition-colors"
                 >
-                  Studi Kasus Studio <ArrowUpRight className="w-3.5 h-3.5" />
+                  Studi Kasus House <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </li>
               <li>
@@ -102,6 +102,16 @@ export default function Footer() {
                   className="inline-flex items-center gap-1 hover:text-brand-600 transition-colors"
                 >
                   Konsultasi Proyek Custom <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.instagram.com/veltrix.house?knvt=M3Bia3JwbjBxOG93&utm_source=qr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-brand-600 transition-colors"
+                >
+                  Instagram @veltrix.house <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
               </li>
             </ul>

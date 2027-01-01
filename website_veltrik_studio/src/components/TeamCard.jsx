@@ -39,7 +39,7 @@ export default function TeamCard({
         <div className="team-photo-mask relative aspect-[4/5] w-full overflow-hidden bg-[#101010] border border-white/10">
           <img
             src={member.photo}
-            alt={`${member.name} — ${member.role} at Veltrix Studio`}
+            alt={`${member.name} — ${member.role} at Veltrix House`}
             loading={eager ? 'eager' : 'lazy'}
             decoding="async"
             style={{ objectPosition: member.photoPosition || '50% 25%' }}

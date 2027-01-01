@@ -17,9 +17,9 @@ export default function TeamDetailPage() {
 
   useEffect(() => {
     if (member) {
-      document.title = `${member.name} — ${member.role} | VELTRIX STUDIO`;
+      document.title = `${member.name} — ${member.role} | VELTRIX HOUSE`;
     } else {
-      document.title = 'Member Not Found — VELTRIX STUDIO';
+      document.title = 'Member Not Found — VELTRIX HOUSE';
     }
   }, [member]);
 

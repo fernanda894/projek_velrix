@@ -32,7 +32,7 @@ const PROCESS_STEPS = [
 
 export default function ServicesPage() {
   useEffect(() => {
-    document.title = 'Services & Capabilities — VELTRIX STUDIO';
+    document.title = 'Services & Capabilities — VELTRIX HOUSE';
   }, []);
 
   return (
@@ -40,7 +40,7 @@ export default function ServicesPage() {
       {/* Capabilities Masthead */}
       <section className="site-container pb-10 sm:pb-14">
         <div className="flex flex-wrap items-center justify-between gap-4 pb-8 border-b border-white/10">
-          <span className="section-label">STUDIO CAPABILITIES</span>
+          <span className="section-label">HOUSE CAPABILITIES</span>
           <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-[#71717A]">
             06 Interconnected Disciplines
           </span>

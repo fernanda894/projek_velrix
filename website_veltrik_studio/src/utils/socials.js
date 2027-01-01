@@ -2,6 +2,7 @@ import {
   SiInstagram,
   SiGithub,
   SiTiktok,
+  SiTelegram,
   SiYoutube,
   SiDribbble,
   SiBehance,
@@ -12,13 +13,14 @@ import { Globe, Linkedin } from 'lucide-react';
 
 const PLATFORM_META = [
   { key: 'instagram', label: 'Instagram', Icon: SiInstagram },
+  { key: 'tiktok', label: 'TikTok', Icon: SiTiktok },
+  { key: 'telegram', label: 'Telegram', Icon: SiTelegram },
+  { key: 'x', label: 'X', Icon: SiX },
   { key: 'github', label: 'GitHub', Icon: SiGithub },
   { key: 'linkedin', label: 'LinkedIn', Icon: Linkedin },
-  { key: 'tiktok', label: 'TikTok', Icon: SiTiktok },
   { key: 'youtube', label: 'YouTube', Icon: SiYoutube },
   { key: 'dribbble', label: 'Dribbble', Icon: SiDribbble },
   { key: 'behance', label: 'Behance', Icon: SiBehance },
-  { key: 'x', label: 'X', Icon: SiX },
   { key: 'whatsapp', label: 'WhatsApp', Icon: SiWhatsapp },
   { key: 'website', label: 'Website', Icon: Globe },
 ];

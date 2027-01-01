@@ -72,7 +72,7 @@ export default function AssetCard({ asset }) {
           ) : asset.studioProjectSlug ? (
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-slate-950/75 backdrop-blur-md text-brand-200 border border-white/15 text-[10px] font-semibold shadow-sm">
               <span className="w-1.5 h-1.5 rounded-full bg-brand-400" />
-              Studio Edition
+              House Edition
             </span>
           ) : isPopular ? (
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/90 backdrop-blur-md text-amber-700 border border-amber-200/80 text-[10px] font-semibold shadow-sm">
@@ -144,7 +144,7 @@ export default function AssetCard({ asset }) {
           {/* Subtle Creator Attribution */}
           <div className="flex items-center justify-between text-[11px] text-slate-400">
             <span className="inline-flex items-center gap-1 truncate">
-              <span className="truncate">{asset.creator?.name || 'Veltrix Studio'}</span>
+              <span className="truncate">{asset.creator?.name || 'Veltrix House'}</span>
               {asset.creator?.verified && (
                 <BadgeCheck className="w-3.5 h-3.5 text-brand-500 shrink-0" />
               )}

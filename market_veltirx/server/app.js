@@ -393,7 +393,7 @@ apiRouter.get('/creator/dashboard', requireStudioTeam, (req, res) => {
       role: req.studioMember.role,
       handle: req.studioMember.handle,
       initials: req.studioMember.initials,
-      organization: 'Veltrix Studio Team',
+      organization: 'Veltrix House Team',
     },
     stats: {
       totalAssets: db.assets.length,
@@ -446,10 +446,10 @@ apiRouter.post('/creator/assets', requireStudioTeam, (req, res) => {
     title: cleanTitle,
     subtitle:
       String(description).trim().slice(0, 110) ||
-      `Aset digital ${CATEGORY_LABEL_MAP[categoryId] || 'Kreatif'} resmi dari Tim Veltrix Studio.`,
+      `Aset digital ${CATEGORY_LABEL_MAP[categoryId] || 'Kreatif'} resmi dari Tim Veltrix House.`,
     description:
       String(description).trim() ||
-      `${cleanTitle} dipublikasikan oleh ${req.studioMember.name} (Tim Veltrix Studio) dengan lisensi komersial dan unduhan instan.`,
+      `${cleanTitle} dipublikasikan oleh ${req.studioMember.name} (Tim Veltrix House) dengan lisensi komersial dan unduhan instan.`,
     categoryId,
     category: CATEGORY_LABEL_MAP[categoryId] || 'Template Web',
     fileFormat: String(fileFormat || 'HTML').toUpperCase(),

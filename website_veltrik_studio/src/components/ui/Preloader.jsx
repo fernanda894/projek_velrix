@@ -110,7 +110,7 @@ export default function Preloader({ onComplete }) {
       ref={overlayRef}
       style={{ clipPath: 'inset(0% 0% 0% 0%)' }}
       className="fixed inset-0 z-[200] bg-[#080808] flex flex-col justify-between p-6 sm:p-10 md:p-14"
-      aria-label="Loading Veltrix Studio"
+      aria-label="Loading Veltrix House"
       role="status"
     >
       {/* Top Coordinates Bar */}
@@ -128,7 +128,7 @@ export default function Preloader({ onComplete }) {
         <div ref={logoMaskRef} className="overflow-hidden">
           <img
             src={studioData.assets.logoImage}
-            alt="Veltrix Studio"
+            alt="Veltrix House"
             className="brand-logo-chrome w-60 sm:w-80 md:w-96 h-auto object-contain select-none"
           />
         </div>

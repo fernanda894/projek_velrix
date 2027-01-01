@@ -98,7 +98,7 @@ export default function MarketShowcase() {
 
           <div className="lg:col-span-5 space-y-5 lg:text-right">
             <p className="text-[#A1A1AA] text-sm sm:text-base font-light leading-relaxed lg:ml-auto max-w-md">
-              Veltrix Studio adalah bagian dari ekosistem Veltrix. Untuk pembelian template web, workflow AI n8n, prompt, dan UI Kit siap pakai, seluruh transaksi dikelola di website terpisah{' '}
+              Veltrix House adalah bagian dari ekosistem Veltrix. Untuk pembelian template web, workflow AI n8n, prompt, dan UI Kit siap pakai, seluruh transaksi dikelola di website terpisah{' '}
               <span className="text-[#F5F5F5] font-normal">Veltrix Market</span>.
             </p>
             <a

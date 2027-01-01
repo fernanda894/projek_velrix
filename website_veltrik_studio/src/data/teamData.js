@@ -13,15 +13,15 @@ export const teamData = [
     languages: ['Indonesia', 'English'],
     photo: '/images/team/muhammad-ananda.jpg',
     photoPosition: '50% 22%',
-    email: 'ananda@veltrixstudio.id',
-    githubUsername: 'fernanda894',
+    email: 'ananda@veltrixhouse.id',
+    githubUsername: '',
     intro:
-      'Leading visual direction, product vision, and ecosystem engineering across Veltrix Studio and Veltrix Market.',
+      'Leading visual direction, product vision, and ecosystem engineering across Veltrix House and Veltrix Market.',
     quote:
       'Great digital work feels effortless on the surface because every decision underneath is deliberate.',
     bio: [
-      'Muhammad Ananda founded Veltrix Studio to bridge high-craft visual storytelling with modern web engineering and AI-assisted workflows.',
-      'Across client engagements and internal product initiatives, he defines art direction, system architecture, and the editorial standards that unify Veltrix Studio and Veltrix Market.',
+      'Muhammad Ananda founded Veltrix House to bridge high-craft visual storytelling with modern web engineering and AI-assisted workflows.',
+      'Across client engagements and internal product initiatives, he defines art direction, system architecture, and the editorial standards that unify Veltrix House and Veltrix Market.',
     ],
     responsibilities: [
       'Creative direction & visual standards',
@@ -40,17 +40,30 @@ export const teamData = [
     interests: ['Swiss Typography', 'Minimalist Interfaces', 'AI Systems', 'Editorial Grids'],
     selectedProjectSlugs: ['aether', 'orbit', 'forma'],
     socials: {
-      github: 'https://github.com/fernanda894',
-      instagram: 'https://instagram.com',
-      linkedin: 'https://linkedin.com',
+      instagram: {
+        url: 'https://www.instagram.com/muhmdananda_?fqnt=MXM5Nm9mMHl4aXh1Zg%3D%3D&utm_source=qr',
+        handle: '@muhmdananda_',
+      },
+      tiktok: {
+        url: 'https://www.tiktok.com/@muhammadnandaa_?_r=1&_t=ZS-9Ci2yeRvDb3',
+        handle: '@muhammadnandaa_',
+      },
+      telegram: {
+        url: 'https://t.me/YotaaSol',
+        handle: '@YotaaSol',
+      },
+      x: {
+        url: 'https://x.com/yotaanf?s=11',
+        handle: '@yotaanf',
+      },
     },
   },
   {
     id: 'member-02',
     index: '02',
-    slug: 'justin',
-    name: 'Justin',
-    nickname: 'Justin',
+    slug: 'fernanda-pratama',
+    name: '𝑭𝒆𝒓𝒏𝒂𝒏𝒅𝒂 𝑷𝒓𝒂𝒕𝒂𝒎𝒂',
+    nickname: 'Fernanda',
     role: 'Lead Web Engineer',
     division: 'Frontend Architecture & Performance',
     status: 'Active',
@@ -59,14 +72,14 @@ export const teamData = [
     languages: ['Indonesia', 'English'],
     photo: '/images/team/justin.jpg',
     photoPosition: '50% 22%',
-    email: 'justin@veltrixstudio.id',
+    email: 'fernanda@veltrixhouse.id',
     githubUsername: '',
     intro:
       'Engineering fluid, accessible, and ultra-fast web architectures with crisp motion choreography and scalable component systems.',
     quote:
       'Performance is part of the aesthetic—speed and smoothness define how a brand feels.',
     bio: [
-      'Justin leads frontend architecture at Veltrix Studio, translating editorial design systems into modular React applications with disciplined motion and rock-solid responsiveness.',
+      '𝑭𝒆𝒓𝒏𝒂𝒏𝒅𝒂 𝑷𝒓𝒂𝒕𝒂𝒎𝒂 leads frontend architecture at Veltrix House, translating editorial design systems into modular React applications with disciplined motion and rock-solid responsiveness.',
       'He focuses on clean code craftsmanship, Core Web Vitals optimization, and building reusable UI foundations that clients can scale confidently.',
     ],
     responsibilities: [
@@ -138,9 +151,10 @@ export const teamData = [
       },
     ],
     socials: {
-      instagram: 'https://instagram.com',
-      github: 'https://github.com',
-      linkedin: 'https://linkedin.com',
+      instagram: {
+        url: 'https://www.instagram.com/veltrix.house?knvt=M3Bia3JwbjBxOG93&utm_source=qr',
+        handle: '@veltrix.house',
+      },
     },
   },
   {
@@ -157,14 +171,14 @@ export const teamData = [
     languages: ['Indonesia', 'English'],
     photo: '/images/team/sutan.jpg',
     photoPosition: '50% 20%',
-    email: 'sutan@veltrixstudio.id',
+    email: 'sutan@veltrixhouse.id',
     githubUsername: '',
     intro:
       'Shaping bold visual identities, editorial typography systems, and art-directed campaign assets that make brands unmistakable.',
     quote:
       'Restraint creates presence. When every element earns its place, a brand becomes timeless.',
     bio: [
-      'Sutan oversees brand identity, graphic direction, and visual storytelling at Veltrix Studio—crafting cohesive worlds across digital platforms, editorial lookbooks, and product launches.',
+      'Sutan oversees brand identity, graphic direction, and visual storytelling at Veltrix House—crafting cohesive worlds across digital platforms, editorial lookbooks, and product launches.',
       'His design language balances Swiss typographic structure with tactile lighting and strong contrast, ensuring every client stands apart from generic templates.',
     ],
     responsibilities: [
@@ -184,9 +198,10 @@ export const teamData = [
     interests: ['Brutalist Editorial', 'Fashion Lookbooks', 'Monochrome Print', 'Packaging'],
     selectedProjectSlugs: ['noir', 'forma', 'aether'],
     socials: {
-      instagram: 'https://instagram.com',
-      behance: 'https://behance.net',
-      dribbble: 'https://dribbble.com',
+      instagram: {
+        url: 'https://www.instagram.com/veltrix.house?knvt=M3Bia3JwbjBxOG93&utm_source=qr',
+        handle: '@veltrix.house',
+      },
     },
   },
   {
@@ -203,14 +218,14 @@ export const teamData = [
     languages: ['Indonesia', 'English'],
     photo: '/images/team/dikimbuy.jpg',
     photoPosition: '50% 22%',
-    email: 'dikimbuy@veltrixstudio.id',
+    email: 'dikimbuy@veltrixhouse.id',
     githubUsername: '',
     intro:
       'Translating brand positioning into sharp copywriting, campaign narratives, and social content systems that convert attention into trust.',
     quote:
       'Visuals catch the eye, but clear narrative is what makes people stay and act.',
     bio: [
-      'Dikimbuy leads creative strategy, messaging architecture, and content production across Veltrix Studio projects and the Veltrix Market creator ecosystem.',
+      'Dikimbuy leads creative strategy, messaging architecture, and content production across Veltrix House projects and the Veltrix Market creator ecosystem.',
       'He collaborates closely with designers and engineers so every headline, case study narrative, and social launch feels cohesive and unmistakably human.',
     ],
     responsibilities: [
@@ -230,9 +245,10 @@ export const teamData = [
     interests: ['Brand Storytelling', 'Short-Form Film', 'Digital Culture', 'Creator Economy'],
     selectedProjectSlugs: ['noir', 'orbit'],
     socials: {
-      instagram: 'https://instagram.com',
-      tiktok: 'https://tiktok.com',
-      youtube: 'https://youtube.com',
+      instagram: {
+        url: 'https://www.instagram.com/veltrix.house?knvt=M3Bia3JwbjBxOG93&utm_source=qr',
+        handle: '@veltrix.house',
+      },
     },
   },
   {
@@ -249,19 +265,19 @@ export const teamData = [
     languages: ['Indonesia', 'English'],
     photo: '/images/team/member-05-upcoming.svg',
     photoPosition: '50% 50%',
-    email: 'hello@veltrixstudio.id',
+    email: 'hello@veltrixhouse.id',
     githubUsername: '',
     intro:
       'A dedicated seat reserved for our next multidisciplinary collaborator specializing in 3D visual craft, WebGL, and motion direction.',
     quote: 'Always evolving—growing intentionally with craftspeople who care deeply about detail.',
     bio: [
-      'Veltrix Studio grows deliberately, inviting specialists who share our obsession with typography, spatial composition, and responsive interaction.',
-      'Interested in collaborating with Veltrix Studio on upcoming flagship digital experiences or Veltrix Market drops? Reach out directly via our contact page.',
+      'Veltrix House grows deliberately, inviting specialists who share our obsession with typography, spatial composition, and responsive interaction.',
+      'Interested in collaborating with Veltrix House on upcoming flagship digital experiences or Veltrix Market drops? Reach out directly via our contact page.',
     ],
     responsibilities: [
       '3D asset & interactive hero direction',
       'Motion language & micro-interaction craft',
-      'Experimental visual R&D for studio launches',
+      'Experimental visual R&D for house launches',
       'Collaborative asset drops for Veltrix Market',
     ],
     skills: ['3D Art Direction', 'Motion Design', 'Interactive WebGL', 'Visual R&D'],
@@ -269,7 +285,10 @@ export const teamData = [
     interests: ['Spatial Design', 'Shader Art', 'Kinetic Typography'],
     selectedProjectSlugs: ['aether'],
     socials: {
-      instagram: 'https://instagram.com',
+      instagram: {
+        url: 'https://www.instagram.com/veltrix.house?knvt=M3Bia3JwbjBxOG93&utm_source=qr',
+        handle: '@veltrix.house',
+      },
     },
   },
 ];
