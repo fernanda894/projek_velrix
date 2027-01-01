@@ -16,7 +16,7 @@ export const STUDIO_TEAM_MEMBERS = [
     handle: '@muhmdananda_',
     initials: 'MA',
     verified: true,
-    aliases: ['ananda', 'muhmdananda_', 'fernanda894', 'muhammad-ananda', 'ananda@veltrixstudio.id'],
+    aliases: ['ananda', 'muhmdananda_', 'muhammad-ananda', 'ananda@veltrixstudio.id'],
   },
   {
     id: 'member-02',
@@ -25,10 +25,10 @@ export const STUDIO_TEAM_MEMBERS = [
     role: 'Lead Web Engineer',
     division: 'Frontend Architecture & Performance',
     email: 'fernanda@veltrixhouse.id',
-    handle: '@fernanda.dev',
+    handle: '@danxzyy_',
     initials: 'FP',
     verified: true,
-    aliases: ['fernanda', 'fernanda-pratama', 'fernanda.dev', 'justin', 'justin.dev', 'justin@veltrixstudio.id'],
+    aliases: ['fernanda', 'fernanda-pratama', 'danxzyy_', 'hazellcatti', 'fernanda894', 'fernanda.dev', 'justin', 'justin.dev', 'justin@veltrixstudio.id'],
   },
   {
     id: 'member-03',

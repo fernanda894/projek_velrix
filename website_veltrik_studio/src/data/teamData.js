@@ -73,7 +73,7 @@ export const teamData = [
     photo: '/images/team/justin.jpg',
     photoPosition: '50% 22%',
     email: 'fernanda@veltrixhouse.id',
-    githubUsername: '',
+    githubUsername: 'fernanda894',
     intro:
       'Engineering fluid, accessible, and ultra-fast web architectures with crisp motion choreography and scalable component systems.',
     quote:
@@ -152,8 +152,16 @@ export const teamData = [
     ],
     socials: {
       instagram: {
-        url: 'https://www.instagram.com/veltrix.house?knvt=M3Bia3JwbjBxOG93&utm_source=qr',
-        handle: '@veltrix.house',
+        url: 'https://www.instagram.com/danxzyy_',
+        handle: '@danxzyy_',
+      },
+      tiktok: {
+        url: 'https://www.tiktok.com/@hazellcatti?is_from_webapp=1&sender_device=pc',
+        handle: '@hazellcatti',
+      },
+      github: {
+        url: 'https://github.com/fernanda894/projekcv',
+        handle: 'fernanda894/projekcv',
       },
     },
   },

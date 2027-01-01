@@ -234,7 +234,7 @@ export const SEED_ASSETS = [
     ],
     creator: {
       name: '𝑭𝒆𝒓𝒏𝒂𝒏𝒅𝒂 𝑷𝒓𝒂𝒕𝒂𝒎𝒂',
-      handle: '@fernanda.dev',
+      handle: '@danxzyy_',
       initials: 'FP',
       verified: true,
     },
@@ -419,7 +419,7 @@ export const SEED_ASSETS = [
     ],
     creator: {
       name: '𝑭𝒆𝒓𝒏𝒂𝒏𝒅𝒂 𝑷𝒓𝒂𝒕𝒂𝒎𝒂',
-      handle: '@fernanda.dev',
+      handle: '@danxzyy_',
       initials: 'FP',
       verified: true,
     },
