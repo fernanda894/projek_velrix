@@ -54,6 +54,18 @@ export const STUDIO_TEAM_MEMBERS = [
     verified: true,
     aliases: ['dikimbuy', 'dikimbuy@veltrixstudio.id'],
   },
+  {
+    id: 'member-05',
+    slug: 'malvin-mardiansah',
+    name: 'Malvin Mardiansah',
+    role: 'Motion & 3D Specialist',
+    division: '3D Visuals & Motion Direction',
+    email: 'mlvnslow27@gmail.com',
+    handle: '@mlvndevala_',
+    initials: 'MM',
+    verified: true,
+    aliases: ['malvin', 'malvin-mardiansah', 'mlvndevala_', 'vinndevala_', 'mlvnslow27@gmail.com'],
+  },
 ];
 
 const TOKEN_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 hari

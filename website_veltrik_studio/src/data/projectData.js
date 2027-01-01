@@ -40,7 +40,7 @@ export const projectData = [
         caption: 'Dark Chrome Material & Specular Lighting Exploration',
       },
     ],
-    teamSlugs: ['muhammad-ananda', 'fernanda-pratama', 'sutan'],
+    teamSlugs: ['muhammad-ananda', 'fernanda-pratama', 'sutan', 'malvin-mardiansah'],
     liveUrl: '',
   },
   {

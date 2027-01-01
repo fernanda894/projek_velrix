@@ -8,6 +8,7 @@ const FALLBACK_TEAM = [
   { slug: 'fernanda-pratama', name: '𝑭𝒆𝒓𝒏𝒂𝒏𝒅𝒂 𝑷𝒓𝒂𝒕𝒂𝒎𝒂', role: 'Lead Web Engineer', initials: 'FP' },
   { slug: 'sutan', name: 'Sutan Haidar', role: 'Business Consultant', initials: 'SH' },
   { slug: 'dikimbuy', name: 'Dikimbuy', role: 'Coffee Mixologist', initials: 'DK' },
+  { slug: 'malvin-mardiansah', name: 'Malvin Mardiansah', role: 'Motion & 3D Specialist', initials: 'MM' },
 ];
 
 export function TeamLoginForm({ onSuccess }) {
@@ -131,7 +132,7 @@ export function TeamLoginForm({ onSuccess }) {
 
       <p className="flex items-center justify-center gap-1.5 text-[11px] text-slate-400 pt-1">
         <ShieldCheck className="w-3.5 h-3.5 text-emerald-500 shrink-0" />
-        <span>Verifikasi sisi server · Hanya 4 anggota aktif Veltrix House</span>
+        <span>Verifikasi sisi server · Hanya 5 anggota aktif Veltrix House</span>
       </p>
     </form>
   );
